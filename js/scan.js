@@ -91,7 +91,7 @@
   }
 
   // ---------- MCP box ----------
-  const base = location.protocol.startsWith("http") ? location.origin : "https://quantumdoor.vercel.app";
+  const base = location.protocol.startsWith("http") ? location.origin : "https://www.qeyhole.xyz";
   const url = base + "/api/mcp";
   $("#mcp-url").textContent = url;
   $("#mcp-cli").textContent = `claude mcp add --transport http qeyhole ${url}`;

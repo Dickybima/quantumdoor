@@ -2,7 +2,7 @@
   "use strict";
   const { esc } = window.QD;
   const $ = (sel) => document.querySelector(sel);
-  const API = location.protocol.startsWith("http") ? "/api/token" : "https://quantumdoor.vercel.app/api/token";
+  const API = location.protocol.startsWith("http") ? "/api/token" : "https://www.qeyhole.xyz/api/token";
 
   const money = (n) => {
     if (n === null || n === undefined || isNaN(n)) return "–";

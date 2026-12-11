@@ -1,5 +1,5 @@
 // End-to-end check of every page, button, filter, CSV export, token scan and the MCP try-it box.
-// Usage: BASE=https://quantumdoor.vercel.app node tests/e2e.js   (needs Playwright with Chromium)
+// Usage: BASE=https://www.qeyhole.xyz node tests/e2e.js   (needs Playwright with Chromium)
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:3000';
 const results = [];

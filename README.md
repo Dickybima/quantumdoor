@@ -28,7 +28,7 @@ Dasbor kesiapan blockchain menghadapi komputer kuantum: kurva apa yang dipakai t
 Endpoint `/api/mcp` (Vercel serverless function, Streamable HTTP) memakai data dan rumus skor yang sama dengan website. Tool yang tersedia: `scan_all_networks`, `get_network_score`, `list_networks`, `scan_token`, `get_btc_exposure`.
 
 ```bash
-claude mcp add --transport http qeyhole https://quantumdoor.vercel.app/api/mcp
+claude mcp add --transport http qeyhole https://www.qeyhole.xyz/api/mcp
 ```
 
 ## Skor
@@ -66,7 +66,7 @@ Lalu buka http://localhost:3000.
 Uji semua halaman, tombol, filter, unduhan CSV, scan token di kelima jaringan, dan MCP (butuh Playwright + Chromium):
 
 ```bash
-BASE=https://quantumdoor.vercel.app node tests/e2e.js
+BASE=https://www.qeyhole.xyz node tests/e2e.js
 ```
 
 Tanpa `BASE`, tes berjalan ke `http://localhost:3000`.
