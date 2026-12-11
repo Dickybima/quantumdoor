@@ -1,4 +1,4 @@
-// Shared browser helpers for every Quantum Door page.
+// Shared browser helpers for every Qeyhole page.
 (function () {
   "use strict";
   const LOGOS = new Set(["bitcoin", "ethereum", "solana", "algorand", "qrl", "starknet", "cardano", "sui", "aptos", "near", "polkadot", "cosmos", "xrpl", "bnb", "tron", "avalanche", "hedera", "litecoin", "dogecoin", "monero", "zcash", "base", "robinhood", "elysium"]);

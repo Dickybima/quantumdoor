@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Quantum Door — Scan</title>
-  <meta name="description" content="Scan every network listed on Quantum Door and get a quantum readiness score, also available to AI agents over MCP." />
+  <title>Qeyhole — Scan</title>
+  <meta name="description" content="Scan every network listed on Qeyhole and get a quantum readiness score, also available to AI agents over MCP." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%279%27 fill=%27%230b0b0c%27/%3E%3Ccircle cx=%2720%27 cy=%2716%27 r=%275%27 fill=%27%23ededed%27/%3E%3Cpath d=%27M17.6 18.5 15.8 29h8.4l-1.8-10.5z%27 fill=%27%23ededed%27/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body data-page="scan">
@@ -13,11 +14,11 @@
   <header class="site-header">
     <a class="brand" href="index.html">
       <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
-        <rect x="9" y="4" width="22" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/>
-        <circle cx="25" cy="21" r="2" fill="currentColor"/>
-        <ellipse cx="20" cy="20" rx="17" ry="6" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6" transform="rotate(-30 20 20)"/>
+        <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="20" cy="16" r="5" fill="currentColor"/>
+        <path d="M17.6 18.5 15.8 29h8.4l-1.8-10.5z" fill="currentColor"/>
       </svg>
-      <span>Quantum<b>Door</b></span>
+      <span>Qey<b>hole</b></span>
     </a>
     <nav aria-label="Main">
       <a data-page="home" href="index.html">Home</a>
@@ -83,7 +84,7 @@
         <div>
           <span class="eyebrow">MCP server</span>
           <h2>Scan from your AI agent</h2>
-          <p class="muted">Quantum Door runs a <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a> server covering every network on this site. Connect it to Claude or any MCP client and ask things like <em>"Which chains are graded Ready?"</em> or <em>"Score Solana for quantum readiness."</em></p>
+          <p class="muted">Qeyhole runs a <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a> server covering every network on this site. Connect it to Claude or any MCP client and ask things like <em>"Which chains are graded Ready?"</em> or <em>"Score Solana for quantum readiness."</em></p>
         </div>
       </div>
 
@@ -103,7 +104,7 @@
           <table class="tools">
             <tr><td><code>scan_all_networks</code></td><td>Scores and ranks every network, with a summary by grade. Optional <code>grade</code> filter.</td></tr>
             <tr><td><code>get_network_score</code></td><td>Score, grade, breakdown and details for one network (<code>network</code>: name, id or ticker).</td></tr>
-            <tr><td><code>list_networks</code></td><td>Every network on Quantum Door with its id, ticker and grade.</td></tr>
+            <tr><td><code>list_networks</code></td><td>Every network on Qeyhole with its id, ticker and grade.</td></tr>
             <tr><td><code>scan_token</code></td><td>Market data, security checks and quantum exposure for a token contract on Robinhood Chain, Elysium, Base, Solana or BSC.</td></tr>
             <tr><td><code>get_btc_exposure</code></td><td>Share of bitcoin supply with exposed public keys, by exposure type.</td></tr>
           </table>
@@ -117,7 +118,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">Quantum Door · open data · <span id="year"></span></footer>
+  <footer class="site-footer">Qeyhole · open data · <span id="year"></span></footer>
 
   <script src="data/chains.js"></script>
   <script src="js/score.js"></script>

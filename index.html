@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Quantum Door — Is your blockchain ready for quantum computers?</title>
-  <meta name="description" content="Quantum Door tracks how exposed each blockchain is to quantum computers and how far it is on moving to post-quantum signatures." />
+  <title>Qeyhole — Is your blockchain ready for quantum computers?</title>
+  <meta name="description" content="Qeyhole tracks how exposed each blockchain is to quantum computers and how far it is on moving to post-quantum signatures." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%279%27 fill=%27%230b0b0c%27/%3E%3Ccircle cx=%2720%27 cy=%2716%27 r=%275%27 fill=%27%23ededed%27/%3E%3Cpath d=%27M17.6 18.5 15.8 29h8.4l-1.8-10.5z%27 fill=%27%23ededed%27/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body data-page="home">
@@ -13,11 +14,11 @@
   <header class="site-header">
     <a class="brand" href="index.html">
       <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
-        <rect x="9" y="4" width="22" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/>
-        <circle cx="25" cy="21" r="2" fill="currentColor"/>
-        <ellipse cx="20" cy="20" rx="17" ry="6" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6" transform="rotate(-30 20 20)"/>
+        <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="20" cy="16" r="5" fill="currentColor"/>
+        <path d="M17.6 18.5 15.8 29h8.4l-1.8-10.5z" fill="currentColor"/>
       </svg>
-      <span>Quantum<b>Door</b></span>
+      <span>Qey<b>hole</b></span>
     </a>
     <nav aria-label="Main">
       <a data-page="home" href="index.html">Home</a>
@@ -33,7 +34,7 @@
       <div class="hero2-text">
         <span class="live-pill"><i></i><span id="live-count">Tracking networks</span></span>
         <h1>Open the door<br>before <em>Q-Day</em> opens it for you.</h1>
-        <p>Quantum computers will one day turn public keys back into private keys. Quantum Door shows which blockchains, tokens and wallets would be exposed, and how ready each network is to move to post-quantum cryptography.</p>
+        <p>Quantum computers will one day turn public keys back into private keys. Qeyhole shows which blockchains, tokens and wallets would be exposed, and how ready each network is to move to post-quantum cryptography.</p>
         <form class="hero-search" action="scan.html" method="get">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg>
           <input name="ca" type="text" placeholder="Paste a token address to scan…" aria-label="Token contract address" spellcheck="false" autocomplete="off" required />
@@ -91,7 +92,7 @@
 
     <section class="home-section reveal">
       <span class="eyebrow">What you can do here</span>
-      <h2>Three ways to look through the door</h2>
+      <h2>Three ways to look through the keyhole</h2>
       <div class="bento">
         <a class="bento-card big" href="scan.html#token">
           <div>
@@ -124,7 +125,7 @@
         </a>
         <a class="bento-card" href="scan.html#mcp">
           <h3>Ask your AI agent</h3>
-          <p>Connect Claude or any MCP client to Quantum Door.</p>
+          <p>Connect Claude or any MCP client to Qeyhole.</p>
           <pre class="mini-code">&gt; Is this token's admin
   key exposed?
 &gt; Which chains are Ready?</pre>
@@ -152,8 +153,8 @@
       <div class="faq">
         <details><summary>Is my crypto at risk today?</summary><p>No public quantum computer can break elliptic-curve keys yet. The risk is about the future: funds behind exposed public keys, and chains that cannot migrate in time, are the ones that would be hit first.</p></details>
         <details><summary>What can I do now?</summary><p>Avoid reusing addresses, prefer address types that hash the public key, and follow your chain's post-quantum roadmap. Where a PQ account option is live, it can be worth testing with small amounts.</p></details>
-        <details><summary>Where does the data come from?</summary><p>Token data comes from DexScreener, GoPlus, Honeypot.is, RugCheck and each network's RPC. Bitcoin exposure figures and the rows for Bitcoin, Ethereum, BSC, XRPL and Solana follow DefiLlama's Quantum Readiness page; other network rows are Quantum Door's own assessment.</p></details>
-        <details><summary>Is this financial advice?</summary><p>No. Quantum Door is an educational tracker. Always check primary sources such as BIPs, EIPs and official roadmaps.</p></details>
+        <details><summary>Where does the data come from?</summary><p>Token data comes from DexScreener, GoPlus, Honeypot.is, RugCheck and each network's RPC. Bitcoin exposure figures and the rows for Bitcoin, Ethereum, BSC, XRPL and Solana follow DefiLlama's Quantum Readiness page; other network rows are Qeyhole's own assessment.</p></details>
+        <details><summary>Is this financial advice?</summary><p>No. Qeyhole is an educational tracker. Always check primary sources such as BIPs, EIPs and official roadmaps.</p></details>
       </div>
     </section>
 
@@ -167,7 +168,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">Quantum Door · open data · <span id="year"></span></footer>
+  <footer class="site-footer">Qeyhole · open data · <span id="year"></span></footer>
 
   <script src="data/btc-exposure.js"></script>
   <script src="data/chains.js"></script>

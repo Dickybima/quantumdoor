@@ -94,8 +94,8 @@
   const base = location.protocol.startsWith("http") ? location.origin : "https://quantumdoor.vercel.app";
   const url = base + "/api/mcp";
   $("#mcp-url").textContent = url;
-  $("#mcp-cli").textContent = `claude mcp add --transport http quantum-door ${url}`;
-  $("#mcp-json").textContent = JSON.stringify({ mcpServers: { "quantum-door": { type: "http", url } } }, null, 2);
+  $("#mcp-cli").textContent = `claude mcp add --transport http qeyhole ${url}`;
+  $("#mcp-json").textContent = JSON.stringify({ mcpServers: { "qeyhole": { type: "http", url } } }, null, 2);
   document.querySelectorAll(".copy").forEach((b) => b.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);

@@ -1,7 +1,7 @@
-// Quantum Door chain dataset.
+// Qeyhole chain dataset.
 //
 // Rows for Bitcoin, Ethereum, BSC, XRPL and Solana follow DefiLlama's Quantum
-// Readiness table (Dec 2026). The other rows are Quantum Door's own assessment.
+// Readiness table (Dec 2026). The other rows are Qeyhole's own assessment.
 // Check primary sources (BIPs, EIPs, foundation roadmaps) before relying on them.
 //
 // Fields

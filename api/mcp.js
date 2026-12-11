@@ -1,4 +1,4 @@
-// Quantum Door MCP server (Model Context Protocol, Streamable HTTP, stateless).
+// Qeyhole MCP server (Model Context Protocol, Streamable HTTP, stateless).
 // Deployed as a Vercel serverless function at /api/mcp.
 "use strict";
 
@@ -7,7 +7,7 @@ const BTC = require("../data/btc-exposure.js");
 const S = require("../js/score.js");
 const { scanToken } = require("../lib/token-scan.js");
 
-const SERVER_INFO = { name: "quantum-door", title: "Quantum Door", version: "1.0.0" };
+const SERVER_INFO = { name: "qeyhole", title: "Qeyhole", version: "1.0.0" };
 const SUPPORTED_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const GRADES = ["Ready", "Preparing", "Exposed", "Vulnerable"];
 
@@ -15,7 +15,7 @@ const TOOLS = [
   {
     name: "scan_all_networks",
     title: "Scan all networks",
-    description: "Score every blockchain network listed on Quantum Door for quantum readiness (0-100) and rank them. Returns a summary by grade and one entry per network.",
+    description: "Score every blockchain network listed on Qeyhole for quantum readiness (0-100) and rank them. Returns a summary by grade and one entry per network.",
     inputSchema: {
       type: "object",
       properties: { grade: { type: "string", enum: GRADES, description: "Only return networks with this grade." } },
@@ -38,7 +38,7 @@ const TOOLS = [
   {
     name: "list_networks",
     title: "List networks",
-    description: "List every network tracked by Quantum Door with its id, ticker, score and grade.",
+    description: "List every network tracked by Qeyhole with its id, ticker, score and grade.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
@@ -129,7 +129,7 @@ async function handleMessage(msg) {
         protocolVersion: SUPPORTED_VERSIONS.includes(asked) ? asked : SUPPORTED_VERSIONS[0],
         capabilities: { tools: { listChanged: false } },
         serverInfo: SERVER_INFO,
-        instructions: "Quantum Door scores blockchain networks on readiness for quantum computers. Use scan_all_networks for rankings, get_network_score for one network and scan_token to check a token contract. " + METHODOLOGY,
+        instructions: "Qeyhole scores blockchain networks on readiness for quantum computers. Use scan_all_networks for rankings, get_network_score for one network and scan_token to check a token contract. " + METHODOLOGY,
       });
     }
     case "ping":
@@ -177,7 +177,7 @@ module.exports = async function handler(req, res) {
   if (req.method === "GET") {
     // No server-initiated stream in this stateless server.
     res.setHeader("Allow", "POST, OPTIONS");
-    return send(res, 405, { jsonrpc: "2.0", id: null, error: { code: -32000, message: "Use POST for MCP requests. Quantum Door MCP server: " + TOOLS.map((t) => t.name).join(", ") } });
+    return send(res, 405, { jsonrpc: "2.0", id: null, error: { code: -32000, message: "Use POST for MCP requests. Qeyhole MCP server: " + TOOLS.map((t) => t.name).join(", ") } });
   }
   if (req.method !== "POST") return send(res, 405, { jsonrpc: "2.0", id: null, error: { code: -32000, message: "Method not allowed" } });
 

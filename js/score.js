@@ -1,4 +1,4 @@
-// Quantum Door readiness score. Shared by the Scan page (browser) and the MCP server (Node).
+// Qeyhole readiness score. Shared by the Scan page (browser) and the MCP server (Node).
 (function (root) {
   "use strict";
 
