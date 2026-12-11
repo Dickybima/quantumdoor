@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+  #a { width: 1000px; height: 1000px; }
+  #a .dots { -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 30%, #000 46%, transparent 72%); }
+  svg { position: absolute; inset: 0; }
+</style></head><body>
+<div id="a" class="art"><div class="dots"></div>
+<svg viewBox="0 0 1000 1000">
+  <defs>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfcfd4"/></linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+  <circle cx="500" cy="500" r="420" fill="url(#glow)"/>
+  <circle cx="500" cy="500" r="300" fill="#111113" stroke="#ededed" stroke-width="34"/>
+  <g filter="url(#blur)" opacity=".55">
+    <circle cx="500" cy="440" r="78" fill="#fff"/><path d="M462 470 432 650h136l-30-180z" fill="#fff"/>
+  </g>
+  <circle cx="500" cy="440" r="78" fill="url(#hole)"/>
+  <path d="M462 470 432 650h136l-30-180z" fill="url(#hole)"/>
+</svg></div></body></html>

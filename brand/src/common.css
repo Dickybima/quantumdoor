@@ -1,0 +1,5 @@
+* { margin: 0; box-sizing: border-box; }
+body { background: #0b0b0c; font-family: Inter, sans-serif; color: #ededed; }
+.art { position: relative; overflow: hidden; background: #0b0b0c; }
+.dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.09) 1.4px, transparent 1.4px); background-size: 26px 26px; }
+.mono { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; }
