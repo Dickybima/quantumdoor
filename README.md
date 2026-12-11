@@ -51,7 +51,25 @@ Halaman-halamannya statis, tanpa build step:
 python3 -m http.server 8080
 ```
 
-Lalu buka http://localhost:8080. Endpoint `/api/mcp` dan `/api/token` hanya berjalan di Vercel (atau dengan `vercel dev`).
+Lalu buka http://localhost:8080. Server ini hanya menyajikan halaman; scan token dan MCP butuh server di bawah.
+
+Untuk menjalankan semuanya di lokal, termasuk `/api/token` dan `/api/mcp` (Node 18+):
+
+```bash
+node scripts/dev.js
+```
+
+Lalu buka http://localhost:3000.
+
+## Tes
+
+Uji semua halaman, tombol, filter, unduhan CSV, scan token di kelima jaringan, dan MCP (butuh Playwright + Chromium):
+
+```bash
+BASE=https://quantumdoor.vercel.app node tests/e2e.js
+```
+
+Tanpa `BASE`, tes berjalan ke `http://localhost:3000`.
 
 ## Struktur
 
@@ -70,6 +88,8 @@ js/common.js          Helper bersama (logo, nav aktif)
 js/home.js            Script Home
 js/chains-page.js     Kartu, grafik, tabel, drawer, CSV
 js/scan.js            Animasi scan, kartu skor, panel MCP
+scripts/dev.js        Server lokal (halaman + API)
+tests/e2e.js          Tes end-to-end seluruh fitur
 data/chains.js        Dataset per chain (edit di sini)
 data/btc-exposure.js  Snapshot & riwayat paparan BTC
 assets/logos/         Logo chain (<id>.png)
