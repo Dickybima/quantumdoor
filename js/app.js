@@ -34,7 +34,11 @@
   const $ = (sel) => document.querySelector(sel);
   const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   function hue(str) { let h = 0; for (const ch of str) h = (h * 31 + ch.charCodeAt(0)) % 360; return h; }
-  const avatar = (c) => `<span class="avatar" style="background:hsl(${hue(c.id)} 60% 40%)">${esc(c.ticker.slice(0, 3))}</span>`;
+  const LOGOS = new Set(["bitcoin","ethereum","solana","algorand","qrl","starknet","cardano","sui","aptos","near","polkadot","cosmos","xrpl","bnb","tron","avalanche","hedera","litecoin","dogecoin","monero","zcash"]);
+  const initials = (c) => `<span class="avatar" style="background:hsl(${hue(c.id)} 60% 40%)">${esc(c.ticker.slice(0, 3))}</span>`;
+  const avatar = (c) => LOGOS.has(c.id)
+    ? `<img class="avatar logo-img" src="assets/logos/${c.id}.png" alt="${esc(c.name)} logo" loading="lazy" onerror="this.outerHTML=this.dataset.fallback" data-fallback="${esc(initials(c))}">`
+    : initials(c);
   const steps = (n) => `<span class="steps">${[1, 2, 3, 4].map((i) => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>`;
   const cap = (s) => s[0].toUpperCase() + s.slice(1);
   const bar = (v, max, color) => `<span class="bar"><span style="width:${(v / max) * 100}%;background:${color}"></span></span>`;

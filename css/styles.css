@@ -67,7 +67,7 @@ th.sorted.asc::after { content: " ▴"; }
 tbody tr { cursor: pointer; transition: background .15s; }
 tbody tr:hover { background: var(--panel-2); }
 .chain { display: flex; align-items: center; gap: .6rem; }
-.avatar { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: .7rem; font-weight: 700; color: #fff; flex-shrink: 0; }
+.avatar { object-fit: cover; background: #fff1; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: .7rem; font-weight: 700; color: #fff; flex-shrink: 0; }
 .ticker { color: var(--muted); font-size: .8rem; }
 .score { display: flex; align-items: center; gap: .5rem; font-variant-numeric: tabular-nums; font-weight: 600; }
 .bar { width: 70px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }

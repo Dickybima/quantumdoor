@@ -26,6 +26,7 @@ index.html      Halaman utama
 css/styles.css  Tampilan
 js/app.js       Skoring, tabel, drawer, simulator
 data/chains.js  Dataset chain (edit di sini)
+assets/logos/   Logo chain (<id>.png)
 ```
 
 ## Menambah atau memperbaiki data
