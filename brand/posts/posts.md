@@ -82,7 +82,7 @@ Ed25519 signature: 64 bytes
 ML-DSA-44: 2,420 bytes
 SLH-DSA-128s: 7,856 bytes
 
-That's 38–120x bigger. More block space, higher fees, new wallets. Migration takes years, so it has to start now.
+That's 38–123x bigger. More block space, higher fees, new wallets. Migration takes years, so it has to start now.
 
 ## 10 · 10-ask-your-agent.png
 You can now ask your AI agent if a token is quantum-safe.
