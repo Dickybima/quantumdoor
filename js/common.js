@@ -1,7 +1,7 @@
 // Shared browser helpers for every Quantum Door page.
 (function () {
   "use strict";
-  const LOGOS = new Set(["bitcoin", "ethereum", "solana", "algorand", "qrl", "starknet", "cardano", "sui", "aptos", "near", "polkadot", "cosmos", "xrpl", "bnb", "tron", "avalanche", "hedera", "litecoin", "dogecoin", "monero", "zcash", "base"]);
+  const LOGOS = new Set(["bitcoin", "ethereum", "solana", "algorand", "qrl", "starknet", "cardano", "sui", "aptos", "near", "polkadot", "cosmos", "xrpl", "bnb", "tron", "avalanche", "hedera", "litecoin", "dogecoin", "monero", "zcash", "base", "robinhood", "elysium"]);
   const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   const initials = (c) => `<span class="avatar" style="background:#3f3f46">${esc((c.ticker || c.name).slice(0, 3).toUpperCase())}</span>`;
   const avatar = (c) => (c.logo || LOGOS.has(c.id))
