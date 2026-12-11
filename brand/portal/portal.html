@@ -1,0 +1,123 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0b0b0c;overflow:hidden}canvas{display:block}</style></head><body>
+<canvas id="c"></canvas>
+<script>
+const q = new URLSearchParams(location.search);
+const W = +q.get('w') || 1920, H = +q.get('h') || 1080;
+const c = document.getElementById('c'); c.width = W; c.height = H;
+const x = c.getContext('2d');
+const U = Math.min(W, H) / 1080;          // unit scale
+const CX = W / 2, CY = H * (W > H ? 0.41 : 0.40);
+const KP = new Path2D('M-8.5,0.1 A20,20 0 1 1 8.5,0.1 L15,30 Q15.4,32 13.4,32 L-13.4,32 Q-15.4,32 -15,30 Z');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = v => 1 - Math.pow(1 - clamp(v), 3);
+const easeIn = v => Math.pow(clamp(v), 3);
+const inout = v => { v = clamp(v); return v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const P = Array.from({ length: 260 }, () => ({ a: rnd() * Math.PI * 2, r0: 420 + rnd() * 700, sp: .6 + rnd() * .9, w: .6 + rnd() * 1.8, d: rnd() * 1.2 }));
+
+function keyhole(s, fill, blur = 0, blurColor = '#fff') {
+  x.save(); x.translate(CX, CY + 3 * s); x.scale(s, s);
+  if (blur) { x.shadowColor = blurColor; x.shadowBlur = blur; }
+  x.fillStyle = fill; x.fill(KP); x.restore();
+}
+function dots(alpha) {
+  if (alpha <= 0) return;
+  x.save(); x.globalAlpha = alpha; x.fillStyle = 'rgba(255,255,255,.09)';
+  const g = 32 * U;
+  for (let yy = g / 2; yy < H; yy += g) for (let xx = g / 2; xx < W; xx += g) {
+    const dd = Math.hypot(xx - CX, yy - CY) / (Math.max(W, H) * .6);
+    if (dd > 1) continue; x.globalAlpha = alpha * (1 - dd); x.fillRect(xx, yy, 2 * U, 2 * U);
+  }
+  x.restore();
+}
+function glow(r, a) {
+  if (a <= 0) return;
+  const g = x.createRadialGradient(CX, CY, 0, CX, CY, r);
+  g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+}
+function ring(r, a, lw, dash, rot) {
+  if (a <= 0) return;
+  x.save(); x.translate(CX, CY); x.rotate(rot); x.strokeStyle = `rgba(237,237,237,${a})`; x.lineWidth = lw * U;
+  x.setLineDash(dash.map(v => v * U)); x.beginPath(); x.arc(0, 0, r * U, 0, Math.PI * 2); x.stroke(); x.restore();
+}
+function plate(scale, a) {
+  if (a <= 0) return;
+  const R = 150 * U * scale;
+  x.save(); x.globalAlpha = a;
+  glow(R * 2.1, .16);
+  const g = x.createRadialGradient(CX - R * .24, CY - R * .4, R * .1, CX, CY, R * 1.25);
+  g.addColorStop(0, '#ffffff'); g.addColorStop(.7, '#e4e4e7'); g.addColorStop(1, '#c4c4c9');
+  x.fillStyle = g; x.beginPath(); x.arc(CX, CY, R, 0, Math.PI * 2); x.fill();
+  x.strokeStyle = 'rgba(11,11,12,.12)'; x.lineWidth = R * .04; x.beginPath(); x.arc(CX, CY, R * .88, 0, Math.PI * 2); x.stroke();
+  keyhole(R / 100 * 1.35, '#0b0b0c');
+  x.restore();
+}
+function text(t) {
+  const a1 = ease((t - 6.5) / .8), a2 = ease((t - 7.0) / .8);
+  const ty = CY + 250 * U;
+  x.save(); x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.globalAlpha = a1; x.fillStyle = '#ededed';
+  x.font = `600 ${118 * U}px Inter`;
+  const w1 = x.measureText('Qey').width; x.font = `800 ${118 * U}px Inter`; const w2 = x.measureText('hole').width;
+  const sx = CX - (w1 + w2) / 2, y1 = ty + (1 - a1) * 40 * U + 80 * U;
+  x.textAlign = 'left'; x.font = `600 ${118 * U}px Inter`; x.fillText('Qey', sx, y1); x.font = `800 ${118 * U}px Inter`; x.fillText('hole', sx + w1, y1);
+  x.globalAlpha = a2; const y2 = ty + 160 * U + (1 - a2) * 30 * U;
+  const parts = [['See which keys ', `500 ${44 * U}px Inter`, '#a1a1aa'], ['Q-Day', `italic 400 ${50 * U}px Georgia, "DejaVu Serif", serif`, '#ededed'], [' will unlock.', `500 ${44 * U}px Inter`, '#a1a1aa']];
+  let tw = 0; for (const [s, f] of parts) { x.font = f; tw += x.measureText(s).width; }
+  let px = CX - tw / 2; for (const [s, f, col] of parts) { x.font = f; x.fillStyle = col; x.fillText(s, px, y2); px += x.measureText(s).width; }
+  x.restore();
+}
+
+window.render = function (t) {
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.fillStyle = '#0b0b0c'; x.fillRect(0, 0, W, H);
+  const OPEN = 4.3, FLASH = 5.35;
+  if (t < FLASH) {
+    dots(ease((t - .3) / 1.5) * (1 - clamp((t - OPEN) / .6)));
+    // light breathing behind
+    const charge = ease((t - .4) / 3.6);
+    glow(520 * U * (1 + charge * .6), .05 + charge * .22);
+    // particles spiralling in
+    const pa = ease((t - 1.2) / 1.2) * (1 - clamp((t - OPEN - .3) / .5));
+    if (pa > 0) {
+      x.save(); x.strokeStyle = '#fff'; x.lineCap = 'round';
+      for (const p of P) {
+        const tt = (t - 1.2 - p.d) * p.sp * (1 + Math.max(0, t - 3) * .9);
+        if (tt < 0) continue;
+        const k = (tt * .38) % 1;               // 0..1 travel, loops
+        const r = p.r0 * U * (1 - k) + 40 * U;
+        const ang = p.a + k * 3.2;
+        const r2 = r + 26 * U * (1 + k * 2), ang2 = ang - .07;
+        x.globalAlpha = pa * Math.sin(k * Math.PI) * .75; x.lineWidth = p.w * U;
+        x.beginPath(); x.moveTo(CX + Math.cos(ang) * r, CY + Math.sin(ang) * r); x.lineTo(CX + Math.cos(ang2) * r2, CY + Math.sin(ang2) * r2); x.stroke();
+      }
+      x.restore();
+    }
+    // rotating rings
+    const ra = ease((t - .9) / 1.4), out = easeIn((t - OPEN) / 1.0);
+    ring(190 + out * 900, ra * .55 * (1 - out), 2, [3, 11], t * .9);
+    ring(270 + out * 1100, ra * .35 * (1 - out), 1.5, [40, 14, 4, 14], -t * .55);
+    ring(370 + out * 1300, ra * .22 * (1 - out), 1.2, [1, 9], t * .3);
+    ring(150 + out * 700, ra * .8 * (1 - out), 3, [], 0);
+    // keyhole of light: flickers on, then the portal opens (scales up to fill the screen)
+    const on = clamp((t - .25) / 1.2), flick = t < 1.5 ? (.55 + .45 * Math.abs(Math.sin(t * 23) * Math.sin(t * 7.3))) : 1;
+    const s = 2.1 * U * (1 + .05 * Math.sin(t * 3)) * Math.pow(70, easeIn((t - OPEN) / (FLASH - OPEN)));
+    x.save(); x.globalAlpha = on * flick; keyhole(s, '#ffffff', 60 * U + charge * 90 * U); keyhole(s, '#ffffff', 20 * U); x.restore();
+  } else {
+    // revealed scene
+    dots(ease((t - FLASH) / 1.2));
+    const k = ease((t - FLASH) / 1.4);
+    // shockwave
+    const sw = ease((t - FLASH) / 1.6); ring(150 + sw * 900, (1 - sw) * .5, 3, [], 0);
+    ring(190, ease((t - FLASH - .4) / 1) * .16, 1.5, [3, 11], t * .25);
+    const breathe = t > 8 ? 1 + .012 * Math.sin((t - 8) * 2.2) : 1;
+    plate((1.5 - .35 * k) * breathe, 1);
+    text(t);
+    // white flash fading out
+    const fl = 1 - ease((t - FLASH) / 1.1);
+    if (fl > 0) { x.fillStyle = `rgba(255,255,255,${fl})`; x.fillRect(0, 0, W, H); }
+  }
+};
+window.DUR = 10.5;
+render(0);
+</script></body></html>
