@@ -1,5 +1,7 @@
 # Qeyhole
 
+Live: https://www.qeyhole.xyz (`qeyhole.xyz` dan `quantumdoor.vercel.app` dialihkan ke sini).
+
 Dasbor kesiapan blockchain menghadapi komputer kuantum: kurva apa yang dipakai tiap chain untuk tanda tangan, public key mana yang sudah terekspos, dan sejauh mana tiap chain bermigrasi ke tanda tangan post-quantum.
 
 ## Halaman
