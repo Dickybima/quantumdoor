@@ -7,15 +7,12 @@
 <div id="a" class="art"><div class="dots"></div>
 <svg viewBox="0 0 1000 1000">
   <defs>
-    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".55" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="hole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfcfd4"/></linearGradient>
-    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+    <radialGradient id="plate" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#e4e4e7"/><stop offset="1" stop-color="#c4c4c9"/></radialGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="beam" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".6" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
   </defs>
-  <circle cx="500" cy="500" r="420" fill="url(#glow)"/>
-  <circle cx="500" cy="500" r="300" fill="#111113" stroke="#ededed" stroke-width="34"/>
-  <g filter="url(#blur)" opacity=".55">
-    <circle cx="500" cy="440" r="78" fill="#fff"/><path d="M462 470 432 650h136l-30-180z" fill="#fff"/>
-  </g>
-  <circle cx="500" cy="440" r="78" fill="url(#hole)"/>
-  <path d="M462 470 432 650h136l-30-180z" fill="url(#hole)"/>
+  <circle cx="500" cy="500" r="478" fill="url(#glow)"/>
+  <circle cx="500" cy="500" r="330" fill="url(#plate)"/>
+  <circle cx="500" cy="500" r="290" fill="none" stroke="#0b0b0c" stroke-opacity=".12" stroke-width="13.3"/>
+  <path transform="translate(500,513.2) scale(4.4)" d="M-8.5,0.1 A20,20 0 1 1 8.5,0.1 L15,30 Q15.4,32 13.4,32 L-13.4,32 Q-15.4,32 -15,30 Z" fill="#0b0b0c"/>
 </svg></div></body></html>
