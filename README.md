@@ -6,11 +6,26 @@ Dasbor kesiapan blockchain menghadapi komputer kuantum: kurva apa yang dipakai t
 
 - **Home** (`index.html`): penjelasan project, apa itu Q-Day, cara kerja skor, dan jaringan paling siap.
 - **Chains** (`chains.html`): tabel kesiapan per chain dan grafik paparan BTC.
-- **Scan** (`scan.html`): memindai semua jaringan terdaftar dan menampilkan skor 0–100, grade, dan rinciannya. Halaman ini juga berisi panduan koneksi MCP.
+- **Scan** (`scan.html`):
+  - **Token scan**: paste contract address (CA) token di Robinhood Chain, Elysium, Base, Solana, atau BSC. Hasilnya berisi data pasar, cek keamanan kontrak, dan paparan kuantum (apakah public key admin/owner sudah terlihat on-chain). Bisa dibagikan lewat tautan `scan.html?ca=<address>&network=<id>`.
+  - **Network scan**: skor 0–100 dan grade untuk semua jaringan terdaftar.
+  - Panduan koneksi MCP.
+
+## API token scan
+
+`GET /api/token?address=<CA>&network=<auto|robinhood|elysium|base|solana|bsc>`
+
+| Jaringan | Pasar | Keamanan | On-chain |
+|---|---|---|---|
+| Robinhood Chain | DexScreener | GoPlus | RPC |
+| Elysium | DexScreener | (GoPlus belum mendukung) | RPC |
+| Base | DexScreener | GoPlus, Honeypot.is | RPC |
+| BSC | DexScreener | GoPlus, Honeypot.is | RPC |
+| Solana | DexScreener | GoPlus, RugCheck | RPC (mint/freeze authority) |
 
 ## MCP server
 
-Endpoint `/api/mcp` (Vercel serverless function, Streamable HTTP) memakai data dan rumus skor yang sama dengan website. Tool yang tersedia: `scan_all_networks`, `get_network_score`, `list_networks`, `get_btc_exposure`.
+Endpoint `/api/mcp` (Vercel serverless function, Streamable HTTP) memakai data dan rumus skor yang sama dengan website. Tool yang tersedia: `scan_all_networks`, `get_network_score`, `list_networks`, `scan_token`, `get_btc_exposure`.
 
 ```bash
 claude mcp add --transport http quantum-door https://quantumdoor.vercel.app/api/mcp
@@ -36,7 +51,7 @@ Halaman-halamannya statis, tanpa build step:
 python3 -m http.server 8080
 ```
 
-Lalu buka http://localhost:8080. Endpoint MCP hanya berjalan di Vercel (atau dengan `vercel dev`).
+Lalu buka http://localhost:8080. Endpoint `/api/mcp` dan `/api/token` hanya berjalan di Vercel (atau dengan `vercel dev`).
 
 ## Struktur
 
@@ -45,6 +60,10 @@ index.html            Home
 chains.html           Tabel per chain + grafik BTC
 scan.html             Scan semua jaringan + info MCP
 api/mcp.js            MCP server (Vercel function)
+api/token.js          API token scan (Vercel function)
+lib/token-scan.js     Mesin token scan (dipakai API & MCP)
+lib/networks.js       Daftar jaringan token scan (RPC, id GoPlus, dll.)
+js/token-scan.js      Tampilan token scan
 css/styles.css        Tampilan
 js/score.js           Rumus skor (dipakai browser & MCP)
 js/common.js          Helper bersama (logo, nav aktif)

@@ -170,7 +170,7 @@
     const ex = EXPOSURE[c.exposure];
     $("#drawer-body").innerHTML = `
       <h2>${avatar(c)} ${esc(c.name)}</h2>
-      <div class="muted">${esc(c.ticker)}</div>
+      <div class="muted">${esc(c.ticker || "")}</div>
       <dl>
         <dt>Signs with</dt><dd>${esc(c.curves.join(", "))}<br><span class="muted">${esc(c.schemes.join(", "))}</span></dd>
         <dt>Key exposure</dt><dd><span class="status ${ex.cls}">${ex.label}</span><br><span class="muted">${esc(c.exposureNote)}</span></dd>

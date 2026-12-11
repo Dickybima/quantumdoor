@@ -24,7 +24,7 @@
     const color = GRADE_COLOR[c.grade];
     return `<article class="scan-card">
       <div class="sc-head">
-        <span class="chain">${avatar(c)}<span>${esc(c.name)}<small>#${c.rank} · ${esc(c.ticker)}</small></span></span>
+        <span class="chain">${avatar(c)}<span>${esc(c.name)}<small>#${c.rank}${c.ticker ? " · " + esc(c.ticker) : ""}</small></span></span>
         ${ring(c.score, color)}
       </div>
       <span class="pill g-${c.grade.toLowerCase()}">${c.grade}</span>

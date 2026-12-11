@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Quantum Door — Network Scan</title>
+  <title>Quantum Door — Scan</title>
   <meta name="description" content="Scan every network listed on Quantum Door and get a quantum readiness score, also available to AI agents over MCP." />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
@@ -30,8 +30,28 @@
 
   <main>
     <div class="crumbs"><a href="index.html">Home</a> › <b>Scan</b></div>
-    <h1>Network Scan</h1>
-    <p class="lede">Scan every network listed on Quantum Door and get a 0–100 quantum readiness score. The same scan is available to AI agents through our MCP server.</p>
+    <h1>Scan</h1>
+    <p class="lede">Paste a token contract address to check its market data, contract security and quantum exposure, or scan every network for its readiness score. Both are also available to AI agents through our MCP server.</p>
+
+    <section class="card token-scan" id="token">
+      <h2>Token scan</h2>
+      <p class="muted">Supported networks: Robinhood Chain, Elysium, Base, Solana and BSC.</p>
+      <form id="token-form" class="token-form" autocomplete="off">
+        <input id="ca" name="ca" type="text" placeholder="Paste token contract address (0x… or Solana mint)" aria-label="Token contract address" spellcheck="false" required />
+        <select id="ca-network" aria-label="Network">
+          <option value="auto">Auto-detect</option>
+          <option value="robinhood">Robinhood Chain</option>
+          <option value="elysium">Elysium</option>
+          <option value="base">Base</option>
+          <option value="solana">Solana</option>
+          <option value="bsc">BSC</option>
+        </select>
+        <button class="btn-primary" id="ca-btn" type="submit">Scan token</button>
+      </form>
+      <div id="token-result" aria-live="polite"></div>
+    </section>
+
+    <h2 class="section-title">Network scan</h2>
 
     <section class="card scan-bar">
       <button class="btn-primary" id="scan-btn" type="button">Scan all networks</button>
@@ -84,6 +104,7 @@
             <tr><td><code>scan_all_networks</code></td><td>Scores and ranks every network, with a summary by grade. Optional <code>grade</code> filter.</td></tr>
             <tr><td><code>get_network_score</code></td><td>Score, grade, breakdown and details for one network (<code>network</code>: name, id or ticker).</td></tr>
             <tr><td><code>list_networks</code></td><td>Every network on Quantum Door with its id, ticker and grade.</td></tr>
+            <tr><td><code>scan_token</code></td><td>Market data, security checks and quantum exposure for a token contract on Robinhood Chain, Elysium, Base, Solana or BSC.</td></tr>
             <tr><td><code>get_btc_exposure</code></td><td>Share of bitcoin supply with exposed public keys, by exposure type.</td></tr>
           </table>
           <h3>Try it</h3>
@@ -102,5 +123,6 @@
   <script src="js/score.js"></script>
   <script src="js/common.js"></script>
   <script src="js/scan.js"></script>
+  <script src="js/token-scan.js"></script>
 </body>
 </html>

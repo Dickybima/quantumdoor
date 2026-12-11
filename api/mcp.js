@@ -5,6 +5,7 @@
 const CHAINS = require("../data/chains.js");
 const BTC = require("../data/btc-exposure.js");
 const S = require("../js/score.js");
+const { scanToken } = require("../lib/token-scan.js");
 
 const SERVER_INFO = { name: "quantum-door", title: "Quantum Door", version: "1.0.0" };
 const SUPPORTED_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
@@ -42,6 +43,21 @@ const TOOLS = [
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
   {
+    name: "scan_token",
+    title: "Scan token",
+    description: "Scan a token contract address on Robinhood Chain, Elysium, Base, Solana or BSC: market data (price, liquidity, volume), contract security checks (honeypot, taxes, mint/freeze authority, LP lock) and quantum exposure (whether the admin key's public key is already on-chain).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        address: { type: "string", description: "Token contract address: 0x… for EVM networks, base58 mint address for Solana." },
+        network: { type: "string", enum: ["auto", "robinhood", "elysium", "base", "solana", "bsc"], description: "Network to scan. Defaults to auto-detect." },
+      },
+      required: ["address"],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true, openWorldHint: true },
+  },
+  {
     name: "get_btc_exposure",
     title: "Bitcoin exposed supply",
     description: "Share and USD value of bitcoin supply whose public keys are already exposed on-chain, broken down by exposure type.",
@@ -67,7 +83,7 @@ function detail(c) {
   };
 }
 
-function callTool(name, args) {
+async function callTool(name, args) {
   args = args || {};
   const { rows, summary } = S.scanAll(CHAINS);
   switch (name) {
@@ -83,6 +99,9 @@ function callTool(name, args) {
     }
     case "list_networks":
       return { count: rows.length, networks: rows.map(brief) };
+    case "scan_token":
+      try { return await scanToken(args.address, args.network || "auto"); }
+      catch (e) { if (e.status) throw toolError(e.message); throw e; }
     case "get_btc_exposure":
       return { asOf: BTC.asOf, source: BTC.source, exposedSharePct: BTC.pct, exposedUsd: BTC.usd, change30dPp: BTC.change30dPp, breakdown: BTC.breakdown };
     default:
@@ -93,7 +112,7 @@ function callTool(name, args) {
 class ToolError extends Error {}
 const toolError = (msg) => new ToolError(msg);
 
-function handleMessage(msg) {
+async function handleMessage(msg) {
   const isRequest = msg && typeof msg === "object" && msg.jsonrpc === "2.0" && typeof msg.method === "string";
   if (!isRequest) return { jsonrpc: "2.0", id: msg && msg.id !== undefined ? msg.id : null, error: { code: -32600, message: "Invalid Request" } };
   const hasId = msg.id !== undefined && msg.id !== null;
@@ -110,7 +129,7 @@ function handleMessage(msg) {
         protocolVersion: SUPPORTED_VERSIONS.includes(asked) ? asked : SUPPORTED_VERSIONS[0],
         capabilities: { tools: { listChanged: false } },
         serverInfo: SERVER_INFO,
-        instructions: "Quantum Door scores blockchain networks on readiness for quantum computers. Use scan_all_networks for rankings and get_network_score for one network. " + METHODOLOGY,
+        instructions: "Quantum Door scores blockchain networks on readiness for quantum computers. Use scan_all_networks for rankings, get_network_score for one network and scan_token to check a token contract. " + METHODOLOGY,
       });
     }
     case "ping":
@@ -121,7 +140,7 @@ function handleMessage(msg) {
       const tool = TOOLS.find((t) => t.name === params.name);
       if (!tool) return fail(-32602, `Unknown tool: ${params.name}`);
       try {
-        const data = callTool(params.name, params.arguments);
+        const data = await callTool(params.name, params.arguments);
         return ok({ content: [{ type: "text", text: JSON.stringify(data, null, 2) }], structuredContent: data });
       } catch (e) {
         if (e instanceof ToolError) return ok({ content: [{ type: "text", text: e.message }], isError: true });
@@ -167,10 +186,10 @@ module.exports = async function handler(req, res) {
 
   try {
     if (Array.isArray(payload)) {
-      const out = payload.map(handleMessage).filter(Boolean);
+      const out = (await Promise.all(payload.map(handleMessage))).filter(Boolean);
       return out.length ? send(res, 200, out) : send(res, 202);
     }
-    const out = handleMessage(payload);
+    const out = await handleMessage(payload);
     return out ? send(res, 200, out) : send(res, 202);
   } catch (e) {
     return send(res, 500, { jsonrpc: "2.0", id: payload && payload.id !== undefined ? payload.id : null, error: { code: -32603, message: "Internal error" } });
