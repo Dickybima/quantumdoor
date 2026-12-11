@@ -2,13 +2,31 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "quantumdoor.vercel.app"
+        }
+      ],
+      "destination": "https://www.qeyhole.xyz/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "quantumdoor.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "quantumdoor.vercel.app"
+        }
+      ],
       "destination": "https://www.qeyhole.xyz/:path*",
       "permanent": true
     }
   ],
   "functions": {
-    "api/*.js": { "maxDuration": 30 }
+    "api/*.js": {
+      "maxDuration": 30
+    }
   }
 }
