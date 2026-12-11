@@ -1,13 +1,14 @@
 # Quantum Door
 
-Dasbor yang memeringkat kesiapan blockchain menghadapi **Q-Day**, yaitu saat komputer kuantum mampu memecahkan kriptografi kurva eliptik (ECDSA, Ed25519) dengan algoritma Shor.
+Dasbor kesiapan blockchain menghadapi komputer kuantum: kurva apa yang dipakai tiap chain untuk tanda tangan, public key mana yang sudah terekspos, dan sejauh mana tiap chain bermigrasi ke tanda tangan post-quantum.
 
 ## Fitur
 
-- **Leaderboard kesiapan**: skor 0–100, grade, skema tanda tangan, tahap roadmap post-quantum (PQ), paparan public key, dan crypto agility. Tabel bisa diurutkan, dicari, dan difilter.
-- **Panel detail**: klik sebuah chain untuk melihat rincian skor, catatan, dan sumber.
-- **Q-Day simulator**: geser tahun Q-Day untuk melihat chain mana yang sudah bermigrasi tepat waktu dan mana yang berisiko.
-- **Metodologi** yang transparan; skor dihitung langsung dari data.
+- **Kartu paparan Bitcoin**: persentase suplai BTC yang public key-nya sudah terlihat, beserta rincian per jenis (reused address, P2PK, Taproot, lainnya).
+- **Grafik historis** dengan crosshair dan tooltip saat di-hover. Datanya perkiraan.
+- **Tabel per chain** dengan kolom Signs With, Key Exposure, Key Rotation, Post-Quantum Stage, Post-Quantum Scheme, dan Usable Today. Bisa dicari dan diurutkan.
+- **Panel detail**: klik baris untuk melihat catatan lengkap.
+- **Ekspor CSV** untuk tabel, rincian paparan, dan grafik.
 
 ## Menjalankan
 
@@ -17,20 +18,25 @@ Situs ini statis, tanpa build step:
 python3 -m http.server 8080
 ```
 
-Lalu buka http://localhost:8080. Bisa juga di-deploy apa adanya ke GitHub Pages, Vercel, atau Netlify.
+Lalu buka http://localhost:8080.
 
 ## Struktur
 
 ```
-index.html      Halaman utama
-css/styles.css  Tampilan
-js/app.js       Skoring, tabel, drawer, simulator
-data/chains.js  Dataset chain (edit di sini)
-assets/logos/   Logo chain (<id>.png)
+index.html            Halaman utama
+css/styles.css        Tampilan
+js/app.js             Kartu, grafik, tabel, drawer, CSV
+data/chains.js        Dataset per chain (edit di sini)
+data/btc-exposure.js  Snapshot & riwayat paparan BTC
+assets/logos/         Logo chain (<id>.png)
 ```
 
-## Menambah atau memperbaiki data
+## Sumber data
 
-Tambahkan objek baru ke `data/chains.js`. Arti setiap field dijelaskan di bagian atas file tersebut. Skor dan grade dihitung otomatis.
+- Baris Bitcoin, Ethereum, BSC, XRPL, Solana serta snapshot paparan BTC mengikuti halaman Quantum Readiness DefiLlama (Des 2026).
+- Baris lain adalah penilaian Quantum Door sendiri.
+- `historyApprox` di `data/btc-exposure.js` hanya perkiraan bentuk kurva. Ganti dengan hasil analisis UTXO sungguhan sebelum mengutip angkanya.
 
-> Data berupa penilaian editorial, bukan nasihat keuangan. Selalu cek sumber primer (BIP, EIP, roadmap resmi).
+Untuk chain baru: tambahkan objek ke `data/chains.js`, taruh logonya di `assets/logos/<id>.png`, lalu tambahkan id-nya ke `LOGOS` di `js/app.js`.
+
+> Bukan nasihat keuangan. Selalu cek sumber primer (BIP, EIP, roadmap resmi).

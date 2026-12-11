@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Quantum Door — Blockchain Quantum Readiness</title>
-  <meta name="description" content="Quantum Door tracks how prepared blockchains are for cryptographically relevant quantum computers." />
+  <title>Quantum Door — Quantum Readiness by Chain</title>
+  <meta name="description" content="Which curves each chain signs with, which public keys are already exposed, and how far each chain is on moving to post-quantum signatures." />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -20,51 +20,50 @@
       <span>Quantum<b>Door</b></span>
     </a>
     <nav>
-      <a href="#dashboard">Dashboard</a>
-      <a href="#simulator">Q-Day Simulator</a>
-      <a href="#methodology">Methodology</a>
+      <a href="#chains">Chains</a>
+      <a href="#about">How to read</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero">
-      <h1>Is your chain ready for <span class="glow">Q-Day</span>?</h1>
-      <p>Quantum Door scores blockchains on how well they can survive a cryptographically relevant quantum computer: one that can run Shor's algorithm and recover private keys from public keys.</p>
+    <div class="crumbs"><a href="#">Home</a> › <b>Quantum Readiness</b></div>
+    <h1>Quantum Readiness by Chain</h1>
+    <p class="lede">The curves each major chain signs with today, which public keys are already exposed, and how far each chain is on moving to post-quantum signatures.</p>
+
+    <section class="top-grid">
+      <article class="card exposure" id="exposure-card"></article>
+      <article class="card chart-card">
+        <div class="card-head">
+          <h2>Bitcoin Supply with Exposed Public Keys</h2>
+          <div class="btns">
+            <span class="tag" title="Points read off a public chart by eye; shape only">Approximate</span>
+            <button class="btn" id="chart-csv" type="button">⬇ .csv</button>
+          </div>
+        </div>
+        <div id="chart" class="chart" role="img" aria-label="Share of Bitcoin supply with exposed public keys over time"></div>
+        <p class="chart-note">Approximate history for illustration. Latest value from the snapshot on the left.</p>
+      </article>
     </section>
 
-    <section class="stats" id="stats" aria-label="Summary statistics"></section>
-
-    <section id="dashboard" class="panel">
-      <div class="panel-head">
-        <h2>Readiness leaderboard</h2>
-        <div class="controls">
-          <input id="search" type="search" placeholder="Search chain or signature…" aria-label="Search" />
-          <select id="filter-grade" aria-label="Filter by grade">
-            <option value="">All grades</option>
-            <option>Ready</option>
-            <option>Preparing</option>
-            <option>Exposed</option>
-            <option>Vulnerable</option>
-          </select>
-          <select id="filter-type" aria-label="Filter by type">
-            <option value="">All types</option>
-            <option>L0</option><option>L1</option><option>L2</option>
-          </select>
-        </div>
+    <section class="card table-card" id="chains">
+      <div class="table-tools">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg>
+          <input id="search" type="search" placeholder="Search chains…" aria-label="Search chains" />
+        </label>
+        <button class="btn" id="table-csv" type="button">⬇ .csv</button>
       </div>
       <div class="table-wrap">
         <table id="table">
           <thead>
             <tr>
-              <th data-sort="rank">#</th>
               <th data-sort="name">Chain</th>
-              <th data-sort="score">Score</th>
-              <th data-sort="grade">Grade</th>
-              <th>Signature scheme</th>
-              <th data-sort="roadmap">PQ roadmap</th>
-              <th data-sort="exposure">Key exposure</th>
-              <th data-sort="agility">Crypto agility</th>
-              <th data-sort="etaYear">Est. PQ default</th>
+              <th>Signs With</th>
+              <th data-sort="exposure">Key Exposure</th>
+              <th data-sort="rotation">Key Rotation</th>
+              <th data-sort="stage">Post-Quantum Stage <span class="info" title="None → Research → Proposal → Testnet → Mainnet">?</span></th>
+              <th>Post-Quantum Scheme</th>
+              <th data-sort="usable">Usable Today</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -73,35 +72,17 @@
       <p class="muted small" id="count"></p>
     </section>
 
-    <section id="simulator" class="panel">
-      <div class="panel-head">
-        <h2>Q-Day simulator</h2>
-        <p class="muted">Pick the year a quantum computer can break 256-bit elliptic-curve keys. Chains whose PQ migration is not expected by then are flagged.</p>
-      </div>
-      <div class="sim">
-        <label for="qday">Q-Day: <output id="qday-out">2032</output></label>
-        <input id="qday" type="range" min="2027" max="2045" value="2032" />
-        <div class="sim-result">
-          <div class="sim-col safe"><h3>Migrated in time</h3><ul id="sim-safe"></ul></div>
-          <div class="sim-col risk"><h3>At risk</h3><ul id="sim-risk"></ul></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="methodology" class="panel prose">
-      <h2>Methodology</h2>
-      <p>Each chain receives a score from 0 to 100 built from four parts:</p>
-      <table class="method">
-        <tr><th>Part</th><th>Max</th><th>How it is scored</th></tr>
-        <tr><td>Signature security</td><td>40</td><td>40 if accounts are post-quantum by default, 20 if a PQ option is live on mainnet, 0 otherwise.</td></tr>
-        <tr><td>Migration roadmap</td><td>30</td><td>7.5 points per stage: discussion → research/proposal → spec/testnet → live.</td></tr>
-        <tr><td>Key exposure</td><td>20</td><td>20 low, 10 medium (hashed addresses, revealed on spend), 0 high (public key is the address or always revealed).</td></tr>
-        <tr><td>Crypto agility</td><td>10</td><td>10 high (account abstraction / key rotation), 5 medium, 0 low.</td></tr>
-      </table>
-      <p>Grades: <span class="pill g-ready">Ready</span> 80+, <span class="pill g-preparing">Preparing</span> 50–79, <span class="pill g-exposed">Exposed</span> 25–49, <span class="pill g-vulnerable">Vulnerable</span> under 25.</p>
-      <h3>Why public keys matter</h3>
-      <p>Shor's algorithm recovers a private key from its public key. Hash functions are only weakened by Grover's algorithm, which roughly halves their security. So funds behind an unrevealed hashed address are much safer than funds whose public key is already on-chain.</p>
-      <p class="disclaimer">The data is an editorial assessment, not financial advice. Roadmaps change quickly, so check primary sources. Edit <code>data/chains.js</code> to correct or add chains.</p>
+    <section id="about" class="card prose">
+      <h2>How to read this table</h2>
+      <dl class="defs">
+        <dt>Signs With</dt><dd>The elliptic curve and signature scheme ordinary accounts use today. Shor's algorithm breaks all of these once a large enough quantum computer exists.</dd>
+        <dt>Key Exposure</dt><dd><b class="dot red">Always</b> the public key is visible from the moment the account exists. <b class="dot amber">After first spend</b> the address is a hash; the key appears once the account signs. <b class="dot amber">Depends on address type</b> varies by output or pool type. <b class="dot green">Post-quantum keys</b> nothing for Shor to break.</dd>
+        <dt>Key Rotation</dt><dd>Whether an account can switch to a new key while keeping its address. If not, funds must move to a new post-quantum address.</dd>
+        <dt>Post-Quantum Stage</dt><dd>How far the chain's own migration has gone: Research → Proposal → Testnet → Mainnet.</dd>
+        <dt>Post-Quantum Scheme</dt><dd>The families (lattice, hash-based) and named algorithms being proposed or used, such as ML-DSA (Dilithium), Falcon, SLH-DSA (SPHINCS+) and XMSS.</dd>
+        <dt>Usable Today</dt><dd>Whether a normal user can hold funds under a post-quantum key on mainnet right now.</dd>
+      </dl>
+      <p class="disclaimer">Rows for Bitcoin, Ethereum, BSC, XRPL and Solana and the Bitcoin snapshot follow <a href="https://defillama.com/quantum-readiness" target="_blank" rel="noopener">DefiLlama's Quantum Readiness page</a>. Other rows are Quantum Door's own assessment. Not financial advice. Edit <code>data/chains.js</code> to correct or add chains.</p>
     </section>
   </main>
 
@@ -112,6 +93,7 @@
 
   <footer class="site-footer">Quantum Door · open data · <span id="year"></span></footer>
 
+  <script src="data/btc-exposure.js"></script>
   <script src="data/chains.js"></script>
   <script src="js/app.js"></script>
 </body>
