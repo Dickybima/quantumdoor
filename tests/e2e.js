@@ -37,7 +37,7 @@ const ok = (name, cond, extra = '') => results.push(`${cond ? 'PASS' : 'FAIL'}  
   ok('home: score parts', (await p.locator('.sp').count()) === 4);
   await p.click('.faq details:nth-child(2) summary');
   ok('home: FAQ toggles', await p.evaluate(() => document.querySelectorAll('.faq details')[1].open));
-  for (const [sel, expect] of [['nav a[data-page=chains]', '/chains.html'], ['nav a[data-page=scan]', '/scan.html'], ['nav a[data-page=about]', '/chains.html'], ['.header-cta .btn-primary', '/scan.html'], ['.header-cta .qey-chip', '/index.html'], ['.bento-card.big', '/scan.html'], ['.cta-band .btn-ghost', '/chains.html']]) {
+  for (const [sel, expect] of [['nav a[data-page=chains]', '/chains.html'], ['nav a[data-page=scan]', '/scan.html'], ['nav a[data-page=about]', '/chains.html'], ['.header-cta .btn-primary', '/scan.html'], ['.header-cta .qey-chip', '#qey'], ['.bento-card.big', '/scan.html'], ['.cta-band .btn-ghost', '/chains.html']]) {
     await p.goto(BASE + '/'); await p.click(sel); await p.waitForLoadState();
     ok(`home: click ${sel}`, new URL(p.url()).pathname.replace(/\.html$/, '') === expect.replace(/\.html$/, ''), p.url());
   }
