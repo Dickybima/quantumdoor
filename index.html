@@ -29,72 +29,116 @@
   </header>
 
   <main class="home">
-    <section class="home-hero">
-      <span class="eyebrow">Post-quantum readiness tracker</span>
-      <h1>Know which blockchains will survive <span class="glow">Q-Day</span>.</h1>
-      <p>Quantum Door shows how exposed every major blockchain is to quantum computers: which signature schemes they rely on, whose public keys are already visible, and how far each network is on its move to post-quantum cryptography.</p>
-      <div class="hero-cta">
-        <a class="btn-primary lg" href="scan.html#token">Scan a token</a>
-        <a class="btn-ghost lg" href="chains.html">Explore the chain table</a>
+    <section class="hero2">
+      <div class="hero2-text">
+        <span class="live-pill"><i></i><span id="live-count">Tracking networks</span></span>
+        <h1>Open the door<br>before <em>Q-Day</em> opens it for you.</h1>
+        <p>Quantum computers will one day turn public keys back into private keys. Quantum Door shows which blockchains, tokens and wallets would be exposed, and how ready each network is to move to post-quantum cryptography.</p>
+        <form class="hero-search" action="scan.html" method="get">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg>
+          <input name="ca" type="text" placeholder="Paste a token address to scan…" aria-label="Token contract address" spellcheck="false" autocomplete="off" required />
+          <button class="btn-primary" type="submit">Scan</button>
+        </form>
+        <p class="hero-hint"><span>Robinhood Chain · Elysium · Base · Solana · BSC</span><a href="scan.html">or scan all networks →</a></p>
+      </div>
+      <div class="hero2-art" aria-hidden="true">
+        <svg viewBox="0 0 400 440" class="door-svg">
+          <defs>
+            <linearGradient id="inner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient>
+            <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <radialGradient id="halo" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="200" cy="200" r="190" fill="url(#halo)"/>
+          <g class="orbit o1"><ellipse cx="200" cy="200" rx="185" ry="70" fill="none" stroke="#3f3f46" stroke-dasharray="2 7"/><circle cx="385" cy="200" r="3" fill="#a1a1aa"/></g>
+          <g class="orbit o2"><ellipse cx="200" cy="200" rx="150" ry="150" fill="none" stroke="#27272a" stroke-dasharray="1 9"/><circle cx="50" cy="200" r="2.5" fill="#71717a"/></g>
+          <polygon points="196,362 282,362 372,436 120,436" fill="url(#beam)"/>
+          <rect x="110" y="40" width="180" height="324" rx="4" fill="#0e0e10" stroke="#52525b" stroke-width="2"/>
+          <rect x="118" y="48" width="164" height="314" fill="url(#inner)"/>
+          <g class="particles">
+            <circle cx="240" cy="120" r="2"/><circle cx="215" cy="200" r="1.5"/><circle cx="260" cy="260" r="2.2"/>
+            <circle cx="230" cy="300" r="1.4"/><circle cx="268" cy="160" r="1.6"/><circle cx="210" cy="90" r="1.2"/>
+          </g>
+          <polygon class="door-panel" points="118,48 198,74 198,340 118,362" fill="#18181b" stroke="#52525b" stroke-width="2"/>
+          <circle cx="187" cy="212" r="4" fill="#a1a1aa"/>
+          <line x1="20" y1="364" x2="380" y2="364" stroke="#27272a"/>
+        </svg>
       </div>
     </section>
 
-    <section class="home-stats" id="home-stats" aria-label="Key numbers"></section>
+    <section class="marquee" aria-label="Networks tracked">
+      <div class="marquee-track" id="marquee"></div>
+    </section>
 
-    <section class="home-section">
-      <h2>What is Q-Day?</h2>
-      <p class="section-lede">Q-Day is the day a quantum computer becomes powerful enough to break the cryptography that protects today's wallets. Nobody knows the exact year, but migrating a blockchain takes years, so preparation has to start now.</p>
-      <div class="cards-3">
-        <article class="info-card">
-          <div class="ic">01</div>
-          <h3>Signatures are the weak point</h3>
-          <p>Almost every chain signs transactions with elliptic curves (ECDSA on secp256k1, or Ed25519). Shor's algorithm on a large quantum computer can turn a public key back into its private key.</p>
-        </article>
-        <article class="info-card">
-          <div class="ic">02</div>
-          <h3>Exposed keys are at risk first</h3>
-          <p>A public key becomes visible when an address spends, is reused, or when the address <em>is</em> the key. Those funds could be taken first. Around a third of all bitcoin already sits behind exposed keys.</p>
-        </article>
-        <article class="info-card">
-          <div class="ic">03</div>
-          <h3>Post-quantum signatures exist</h3>
-          <p>NIST standardised quantum-safe schemes such as ML-DSA (Dilithium), Falcon and SLH-DSA (SPHINCS+). The open question is how fast each chain adopts them and whether users can move in time.</p>
-        </article>
+    <section class="home-section reveal">
+      <span class="eyebrow">The threat</span>
+      <h2>How a quantum computer steals a wallet</h2>
+      <p class="section-lede">Blockchains do not need to be "hacked". A large enough quantum computer only needs a public key, and many are already sitting on-chain.</p>
+      <div class="flow">
+        <div class="flow-node"><span class="fn-k">01</span><b>You sign a transaction</b><span>Your wallet signs with ECDSA or Ed25519.</span></div>
+        <div class="flow-line"><i></i></div>
+        <div class="flow-node"><span class="fn-k">02</span><b>Public key goes on-chain</b><span>Visible forever, to everyone.</span></div>
+        <div class="flow-line"><i></i></div>
+        <div class="flow-node dark"><span class="fn-k">03</span><b>Shor's algorithm runs</b><span>On a quantum computer, the math is easy.</span></div>
+        <div class="flow-line"><i></i></div>
+        <div class="flow-node"><span class="fn-k">04</span><b>Private key recovered</b><span>Funds and admin rights can be taken.</span></div>
+      </div>
+      <div class="facts3">
+        <div><b id="btc-exposed">34%</b><span>of all bitcoin already sits behind an exposed public key.</span></div>
+        <div><b>~0</b><span>major chains let ordinary users hold funds under a post-quantum key today.</span></div>
+        <div><b>Years</b><span>is how long a blockchain-wide migration takes, so it has to start before Q-Day.</span></div>
       </div>
     </section>
 
-    <section class="home-section">
-      <h2>What Quantum Door gives you</h2>
-      <div class="cards-3">
-        <a class="feature-card" href="chains.html">
-          <h3>Chain readiness table</h3>
-          <p>For every network: the curve it signs with, when keys become exposed, whether keys can be rotated, its post-quantum stage and scheme, and whether PQ accounts are usable today.</p>
-          <span class="go">Open Chains →</span>
+    <section class="home-section reveal">
+      <span class="eyebrow">What you can do here</span>
+      <h2>Three ways to look through the door</h2>
+      <div class="bento">
+        <a class="bento-card big" href="scan.html#token">
+          <div>
+            <h3>Scan any token</h3>
+            <p>Paste a contract address and see market data, contract security, and whether the token's admin key is already exposed to quantum attack.</p>
+          </div>
+          <div class="mock">
+            <div class="mock-row"><span class="mock-dot"></span><b>Example result</b><span class="mock-tag">Quantum risk: High</span></div>
+            <div class="mock-stats">
+              <div><span>Price</span><b>$0.9993</b></div>
+              <div><span>Liquidity</span><b>$494K</b></div>
+              <div><span>Holders</span><b>1.8K</b></div>
+            </div>
+            <div class="mock-sec">Quantum exposure</div>
+            <div class="mock-ck bad">✕ <span>Network signs with secp256k1 ECDSA</span></div>
+            <div class="mock-ck bad">✕ <span>Admin key exposed: owner has signed 2,196 txs</span></div>
+            <div class="mock-ck warn">! <span>Holder keys exposed after first transaction</span></div>
+            <div class="mock-sec">Contract security</div>
+            <div class="mock-ck warn">! <span>Owner can mint new tokens</span></div>
+            <div class="mock-ck ok">✓ <span>No honeypot · 0% buy/sell tax</span></div>
+            <div class="mock-ck ok">✓ <span>Source code verified</span></div>
+          </div>
+          <span class="go">Scan a token →</span>
         </a>
-        <a class="feature-card" href="scan.html">
-          <h3>Token &amp; network scan</h3>
-          <p>Paste any token contract on Robinhood Chain, Elysium, Base, Solana or BSC to see its market data, contract security and whether its admin key is exposed to quantum attack. Or scan every network for its 0–100 readiness score.</p>
-          <span class="go">Run a scan →</span>
+        <a class="bento-card" href="chains.html">
+          <h3>Compare chains</h3>
+          <p>Signature schemes, key exposure, key rotation and post-quantum stage, side by side.</p>
+          <div class="mini-rows" id="mini-rows"></div>
+          <span class="go">Open chain table →</span>
         </a>
-        <a class="feature-card" href="scan.html#mcp">
-          <h3>MCP server for AI agents</h3>
-          <p>Connect Claude or any MCP-compatible agent to Quantum Door and ask for scores, rankings or details about any network, straight from the same data as this site.</p>
+        <a class="bento-card" href="scan.html#mcp">
+          <h3>Ask your AI agent</h3>
+          <p>Connect Claude or any MCP client to Quantum Door.</p>
+          <pre class="mini-code">&gt; Is this token's admin
+  key exposed?
+&gt; Which chains are Ready?</pre>
           <span class="go">Connect via MCP →</span>
         </a>
       </div>
     </section>
 
-    <section class="home-section split">
+    <section class="home-section split reveal">
       <div>
+        <span class="eyebrow">Transparent scoring</span>
         <h2>How the score works</h2>
-        <p class="section-lede">Each network starts at zero and earns points in four areas. The rules are simple and public, so you can check any score yourself.</p>
+        <p class="section-lede">Each network starts at zero and earns points in four areas. Simple, public rules, so you can check any score yourself.</p>
         <div id="score-parts" class="score-parts"></div>
-        <p class="muted grades-line">
-          <span class="pill g-ready">Ready</span> 80+ &nbsp;
-          <span class="pill g-preparing">Preparing</span> 50–79 &nbsp;
-          <span class="pill g-exposed">Exposed</span> 25–49 &nbsp;
-          <span class="pill g-vulnerable">Vulnerable</span> under 25
-        </p>
       </div>
       <div class="card top-list">
         <div class="card-head"><h3>Most prepared networks</h3><a href="scan.html">See all →</a></div>
@@ -102,13 +146,23 @@
       </div>
     </section>
 
-    <section class="home-section">
+    <section class="home-section reveal">
+      <span class="eyebrow">FAQ</span>
       <h2>Questions</h2>
       <div class="faq">
-        <details open><summary>Is my crypto at risk today?</summary><p>No public quantum computer can break elliptic-curve keys yet. The risk is about the future: funds behind exposed public keys, and chains that cannot migrate in time, are the ones that would be hit first.</p></details>
+        <details><summary>Is my crypto at risk today?</summary><p>No public quantum computer can break elliptic-curve keys yet. The risk is about the future: funds behind exposed public keys, and chains that cannot migrate in time, are the ones that would be hit first.</p></details>
         <details><summary>What can I do now?</summary><p>Avoid reusing addresses, prefer address types that hash the public key, and follow your chain's post-quantum roadmap. Where a PQ account option is live, it can be worth testing with small amounts.</p></details>
-        <details><summary>Where does the data come from?</summary><p>Bitcoin exposure figures and the rows for Bitcoin, Ethereum, BSC, XRPL and Solana follow DefiLlama's Quantum Readiness page. The other rows are Quantum Door's own assessment. Everything is in open files in the repository, so corrections are easy.</p></details>
+        <details><summary>Where does the data come from?</summary><p>Token data comes from DexScreener, GoPlus, Honeypot.is, RugCheck and each network's RPC. Bitcoin exposure figures and the rows for Bitcoin, Ethereum, BSC, XRPL and Solana follow DefiLlama's Quantum Readiness page; other network rows are Quantum Door's own assessment.</p></details>
         <details><summary>Is this financial advice?</summary><p>No. Quantum Door is an educational tracker. Always check primary sources such as BIPs, EIPs and official roadmaps.</p></details>
+      </div>
+    </section>
+
+    <section class="cta-band reveal">
+      <h2>The door is still open. For now.</h2>
+      <p>Check the tokens and networks you care about before Q-Day does it for you.</p>
+      <div class="hero-cta">
+        <a class="btn-primary lg" href="scan.html#token">Scan a token</a>
+        <a class="btn-ghost lg" href="chains.html">Explore chains</a>
       </div>
     </section>
   </main>
