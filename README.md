@@ -2,7 +2,25 @@
 
 Dasbor kesiapan blockchain menghadapi komputer kuantum: kurva apa yang dipakai tiap chain untuk tanda tangan, public key mana yang sudah terekspos, dan sejauh mana tiap chain bermigrasi ke tanda tangan post-quantum.
 
-## Fitur
+## Halaman
+
+- **Home** (`index.html`): penjelasan project, apa itu Q-Day, cara kerja skor, dan jaringan paling siap.
+- **Chains** (`chains.html`): tabel kesiapan per chain dan grafik paparan BTC.
+- **Scan** (`scan.html`): memindai semua jaringan terdaftar dan menampilkan skor 0–100, grade, dan rinciannya. Halaman ini juga berisi panduan koneksi MCP.
+
+## MCP server
+
+Endpoint `/api/mcp` (Vercel serverless function, Streamable HTTP) memakai data dan rumus skor yang sama dengan website. Tool yang tersedia: `scan_all_networks`, `get_network_score`, `list_networks`, `get_btc_exposure`.
+
+```bash
+claude mcp add --transport http quantum-door https://quantumdoor.vercel.app/api/mcp
+```
+
+## Skor
+
+Key exposure (30) + post-quantum stage (30) + usable today (25) + key rotation (15). Grade: Ready 80+, Preparing 50–79, Exposed 25–49, Vulnerable di bawah 25. Rumusnya ada di `js/score.js`.
+
+## Fitur tabel Chains
 
 - **Kartu paparan Bitcoin**: persentase suplai BTC yang public key-nya sudah terlihat, beserta rincian per jenis (reused address, P2PK, Taproot, lainnya).
 - **Grafik historis** dengan crosshair dan tooltip saat di-hover. Datanya perkiraan.
@@ -12,20 +30,27 @@ Dasbor kesiapan blockchain menghadapi komputer kuantum: kurva apa yang dipakai t
 
 ## Menjalankan
 
-Situs ini statis, tanpa build step:
+Halaman-halamannya statis, tanpa build step:
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Lalu buka http://localhost:8080.
+Lalu buka http://localhost:8080. Endpoint MCP hanya berjalan di Vercel (atau dengan `vercel dev`).
 
 ## Struktur
 
 ```
-index.html            Halaman utama
+index.html            Home
+chains.html           Tabel per chain + grafik BTC
+scan.html             Scan semua jaringan + info MCP
+api/mcp.js            MCP server (Vercel function)
 css/styles.css        Tampilan
-js/app.js             Kartu, grafik, tabel, drawer, CSV
+js/score.js           Rumus skor (dipakai browser & MCP)
+js/common.js          Helper bersama (logo, nav aktif)
+js/home.js            Script Home
+js/chains-page.js     Kartu, grafik, tabel, drawer, CSV
+js/scan.js            Animasi scan, kartu skor, panel MCP
 data/chains.js        Dataset per chain (edit di sini)
 data/btc-exposure.js  Snapshot & riwayat paparan BTC
 assets/logos/         Logo chain (<id>.png)
@@ -37,6 +62,6 @@ assets/logos/         Logo chain (<id>.png)
 - Baris lain adalah penilaian Quantum Door sendiri.
 - `historyApprox` di `data/btc-exposure.js` hanya perkiraan bentuk kurva. Ganti dengan hasil analisis UTXO sungguhan sebelum mengutip angkanya.
 
-Untuk chain baru: tambahkan objek ke `data/chains.js`, taruh logonya di `assets/logos/<id>.png`, lalu tambahkan id-nya ke `LOGOS` di `js/app.js`.
+Untuk chain baru: tambahkan objek ke `data/chains.js`, taruh logonya di `assets/logos/<id>.png`, lalu tambahkan id-nya ke `LOGOS` di `js/common.js`.
 
 > Bukan nasihat keuangan. Selalu cek sumber primer (BIP, EIP, roadmap resmi).

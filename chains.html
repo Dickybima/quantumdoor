@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quantum Door — Quantum Readiness by Chain</title>
+  <meta name="description" content="Which curves each chain signs with, which public keys are already exposed, and how far each chain is on moving to post-quantum signatures." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="chains">
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="9" y="4" width="22" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="25" cy="21" r="2" fill="currentColor"/>
+        <ellipse cx="20" cy="20" rx="17" ry="6" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6" transform="rotate(-30 20 20)"/>
+      </svg>
+      <span>Quantum<b>Door</b></span>
+    </a>
+    <nav aria-label="Main">
+      <a data-page="home" href="index.html">Home</a>
+      <a data-page="chains" href="chains.html">Chains</a>
+      <a data-page="scan" href="scan.html">Scan</a>
+      <a data-page="about" href="chains.html#about">How to read</a>
+    </nav>
+    <div class="header-cta"><a class="btn-primary" href="scan.html">Scan networks</a></div>
+  </header>
+
+  <main>
+    <div class="crumbs"><a href="index.html">Home</a> › <b>Quantum Readiness</b></div>
+    <h1>Quantum Readiness by Chain</h1>
+    <p class="lede">The curves each major chain signs with today, which public keys are already exposed, and how far each chain is on moving to post-quantum signatures.</p>
+
+    <section class="top-grid">
+      <article class="card exposure" id="exposure-card"></article>
+      <article class="card chart-card">
+        <div class="card-head">
+          <h2>Bitcoin Supply with Exposed Public Keys</h2>
+          <div class="btns">
+            <span class="tag" title="Points read off a public chart by eye; shape only">Approximate</span>
+            <button class="btn" id="chart-csv" type="button">⬇ .csv</button>
+          </div>
+        </div>
+        <div id="chart" class="chart" role="img" aria-label="Share of Bitcoin supply with exposed public keys over time"></div>
+        <p class="chart-note">Approximate history for illustration. Latest value from the snapshot on the left.</p>
+      </article>
+    </section>
+
+    <section class="card table-card" id="chains">
+      <div class="table-tools">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg>
+          <input id="search" type="search" placeholder="Search chains…" aria-label="Search chains" />
+        </label>
+        <button class="btn" id="table-csv" type="button">⬇ .csv</button>
+      </div>
+      <div class="table-wrap">
+        <table id="table">
+          <thead>
+            <tr>
+              <th data-sort="name">Chain</th>
+              <th>Signs With</th>
+              <th data-sort="exposure">Key Exposure</th>
+              <th data-sort="rotation">Key Rotation</th>
+              <th data-sort="stage">Post-Quantum Stage <span class="info" title="None → Research → Proposal → Testnet → Mainnet">?</span></th>
+              <th>Post-Quantum Scheme</th>
+              <th data-sort="usable">Usable Today</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="muted small" id="count"></p>
+    </section>
+
+    <section id="about" class="card prose">
+      <h2>How to read this table</h2>
+      <dl class="defs">
+        <dt>Signs With</dt><dd>The elliptic curve and signature scheme ordinary accounts use today. Shor's algorithm breaks all of these once a large enough quantum computer exists.</dd>
+        <dt>Key Exposure</dt><dd><b class="dot red">Always</b> the public key is visible from the moment the account exists. <b class="dot amber">After first spend</b> the address is a hash; the key appears once the account signs. <b class="dot amber">Depends on address type</b> varies by output or pool type. <b class="dot green">Post-quantum keys</b> nothing for Shor to break.</dd>
+        <dt>Key Rotation</dt><dd>Whether an account can switch to a new key while keeping its address. If not, funds must move to a new post-quantum address.</dd>
+        <dt>Post-Quantum Stage</dt><dd>How far the chain's own migration has gone: Research → Proposal → Testnet → Mainnet.</dd>
+        <dt>Post-Quantum Scheme</dt><dd>The families (lattice, hash-based) and named algorithms being proposed or used, such as ML-DSA (Dilithium), Falcon, SLH-DSA (SPHINCS+) and XMSS.</dd>
+        <dt>Usable Today</dt><dd>Whether a normal user can hold funds under a post-quantum key on mainnet right now.</dd>
+      </dl>
+      <p class="disclaimer">Rows for Bitcoin, Ethereum, BSC, XRPL and Solana and the Bitcoin snapshot follow <a href="https://defillama.com/quantum-readiness" target="_blank" rel="noopener">DefiLlama's Quantum Readiness page</a>. Other rows are Quantum Door's own assessment. Not financial advice. Edit <code>data/chains.js</code> to correct or add chains.</p>
+    </section>
+  </main>
+
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <button class="close" id="drawer-close" aria-label="Close">×</button>
+    <div id="drawer-body"></div>
+  </aside>
+
+  <footer class="site-footer">Quantum Door · open data · <span id="year"></span></footer>
+
+  <script src="data/btc-exposure.js"></script>
+  <script src="data/chains.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/chains-page.js"></script>
+</body>
+</html>

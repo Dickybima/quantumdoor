@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quantum Door — Network Scan</title>
+  <meta name="description" content="Scan every network listed on Quantum Door and get a quantum readiness score, also available to AI agents over MCP." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="scan">
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="9" y="4" width="22" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="25" cy="21" r="2" fill="currentColor"/>
+        <ellipse cx="20" cy="20" rx="17" ry="6" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6" transform="rotate(-30 20 20)"/>
+      </svg>
+      <span>Quantum<b>Door</b></span>
+    </a>
+    <nav aria-label="Main">
+      <a data-page="home" href="index.html">Home</a>
+      <a data-page="chains" href="chains.html">Chains</a>
+      <a data-page="scan" href="scan.html">Scan</a>
+      <a data-page="about" href="chains.html#about">How to read</a>
+    </nav>
+    <div class="header-cta"><a class="btn-primary" href="scan.html">Scan networks</a></div>
+  </header>
+
+  <main>
+    <div class="crumbs"><a href="index.html">Home</a> › <b>Scan</b></div>
+    <h1>Network Scan</h1>
+    <p class="lede">Scan every network listed on Quantum Door and get a 0–100 quantum readiness score. The same scan is available to AI agents through our MCP server.</p>
+
+    <section class="card scan-bar">
+      <button class="btn-primary" id="scan-btn" type="button">Scan all networks</button>
+      <div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
+      <span class="muted" id="scan-status">Ready to scan</span>
+    </section>
+
+    <section class="scan-summary" id="scan-summary" aria-live="polite"></section>
+
+    <section class="card scan-results">
+      <div class="table-tools">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg>
+          <input id="scan-search" type="search" placeholder="Search networks…" aria-label="Search networks" />
+        </label>
+        <div class="chips" id="grade-chips" role="group" aria-label="Filter by grade">
+          <button class="chip active" data-grade="">All</button>
+          <button class="chip" data-grade="Ready">Ready</button>
+          <button class="chip" data-grade="Preparing">Preparing</button>
+          <button class="chip" data-grade="Exposed">Exposed</button>
+          <button class="chip" data-grade="Vulnerable">Vulnerable</button>
+        </div>
+      </div>
+      <div class="scan-grid" id="scan-grid"></div>
+    </section>
+
+    <section class="card mcp" id="mcp">
+      <div class="mcp-head">
+        <div>
+          <span class="eyebrow">MCP server</span>
+          <h2>Scan from your AI agent</h2>
+          <p class="muted">Quantum Door runs a <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol</a> server covering every network on this site. Connect it to Claude or any MCP client and ask things like <em>"Which chains are graded Ready?"</em> or <em>"Score Solana for quantum readiness."</em></p>
+        </div>
+      </div>
+
+      <div class="mcp-grid">
+        <div>
+          <h3>Endpoint</h3>
+          <div class="codebox"><code id="mcp-url"></code><button class="btn copy" data-copy="mcp-url" type="button">Copy</button></div>
+
+          <h3>Claude Code</h3>
+          <div class="codebox"><code id="mcp-cli"></code><button class="btn copy" data-copy="mcp-cli" type="button">Copy</button></div>
+
+          <h3>Claude Desktop / other clients</h3>
+          <div class="codebox block"><pre id="mcp-json"></pre><button class="btn copy" data-copy="mcp-json" type="button">Copy</button></div>
+        </div>
+        <div>
+          <h3>Tools</h3>
+          <table class="tools">
+            <tr><td><code>scan_all_networks</code></td><td>Scores and ranks every network, with a summary by grade. Optional <code>grade</code> filter.</td></tr>
+            <tr><td><code>get_network_score</code></td><td>Score, grade, breakdown and details for one network (<code>network</code>: name, id or ticker).</td></tr>
+            <tr><td><code>list_networks</code></td><td>Every network on Quantum Door with its id, ticker and grade.</td></tr>
+            <tr><td><code>get_btc_exposure</code></td><td>Share of bitcoin supply with exposed public keys, by exposure type.</td></tr>
+          </table>
+          <h3>Try it</h3>
+          <div class="try">
+            <button class="btn" id="try-btn" type="button">Call scan_all_networks</button>
+            <pre id="try-out" class="try-out" hidden></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">Quantum Door · open data · <span id="year"></span></footer>
+
+  <script src="data/chains.js"></script>
+  <script src="js/score.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/scan.js"></script>
+</body>
+</html>

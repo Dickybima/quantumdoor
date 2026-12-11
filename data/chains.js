@@ -15,7 +15,7 @@
 //   pqSchemes        : named post-quantum algorithms
 //   usable           : "Yes" | "Experimental only" | "No"
 //   notes            : longer explanation for the detail panel
-window.QD_CHAINS = [
+(typeof window !== "undefined" ? window : globalThis).QD_CHAINS = [
   { id: "bitcoin", name: "Bitcoin", ticker: "BTC", curves: ["secp256k1"], schemes: ["ECDSA", "Schnorr"],
     exposure: "depends", exposureNote: "After first spend: hashed · Always: P2PK, Taproot", rotation: false,
     stage: "Proposal", stageNote: "BIP-360 and BIP-361 drafted, not live",
@@ -127,3 +127,4 @@ window.QD_CHAINS = [
     families: [], pqSchemes: [], usable: "No",
     notes: "Shielded note commitments are hash-based; spend authorization relies on elliptic curves." }
 ];
+if (typeof module !== "undefined") module.exports = globalThis.QD_CHAINS || window.QD_CHAINS;

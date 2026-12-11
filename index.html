@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Quantum Door — Quantum Readiness by Chain</title>
-  <meta name="description" content="Which curves each chain signs with, which public keys are already exposed, and how far each chain is on moving to post-quantum signatures." />
+  <title>Quantum Door — Is your blockchain ready for quantum computers?</title>
+  <meta name="description" content="Quantum Door tracks how exposed each blockchain is to quantum computers and how far it is on moving to post-quantum signatures." />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body>
+<body data-page="home">
   <div class="bg-grid" aria-hidden="true"></div>
 
   <header class="site-header">
-    <a class="brand" href="#">
+    <a class="brand" href="index.html">
       <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
         <rect x="9" y="4" width="22" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/>
         <circle cx="25" cy="21" r="2" fill="currentColor"/>
@@ -19,82 +19,106 @@
       </svg>
       <span>Quantum<b>Door</b></span>
     </a>
-    <nav>
-      <a href="#chains">Chains</a>
-      <a href="#about">How to read</a>
+    <nav aria-label="Main">
+      <a data-page="home" href="index.html">Home</a>
+      <a data-page="chains" href="chains.html">Chains</a>
+      <a data-page="scan" href="scan.html">Scan</a>
+      <a data-page="about" href="chains.html#about">How to read</a>
     </nav>
+    <div class="header-cta"><a class="btn-primary" href="scan.html">Scan networks</a></div>
   </header>
 
-  <main>
-    <div class="crumbs"><a href="#">Home</a> › <b>Quantum Readiness</b></div>
-    <h1>Quantum Readiness by Chain</h1>
-    <p class="lede">The curves each major chain signs with today, which public keys are already exposed, and how far each chain is on moving to post-quantum signatures.</p>
-
-    <section class="top-grid">
-      <article class="card exposure" id="exposure-card"></article>
-      <article class="card chart-card">
-        <div class="card-head">
-          <h2>Bitcoin Supply with Exposed Public Keys</h2>
-          <div class="btns">
-            <span class="tag" title="Points read off a public chart by eye; shape only">Approximate</span>
-            <button class="btn" id="chart-csv" type="button">⬇ .csv</button>
-          </div>
-        </div>
-        <div id="chart" class="chart" role="img" aria-label="Share of Bitcoin supply with exposed public keys over time"></div>
-        <p class="chart-note">Approximate history for illustration. Latest value from the snapshot on the left.</p>
-      </article>
+  <main class="home">
+    <section class="home-hero">
+      <span class="eyebrow">Post-quantum readiness tracker</span>
+      <h1>Know which blockchains will survive <span class="glow">Q-Day</span>.</h1>
+      <p>Quantum Door shows how exposed every major blockchain is to quantum computers: which signature schemes they rely on, whose public keys are already visible, and how far each network is on its move to post-quantum cryptography.</p>
+      <div class="hero-cta">
+        <a class="btn-primary lg" href="scan.html">Scan all networks</a>
+        <a class="btn-ghost lg" href="chains.html">Explore the chain table</a>
+      </div>
     </section>
 
-    <section class="card table-card" id="chains">
-      <div class="table-tools">
-        <label class="search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2"/></svg>
-          <input id="search" type="search" placeholder="Search chains…" aria-label="Search chains" />
-        </label>
-        <button class="btn" id="table-csv" type="button">⬇ .csv</button>
+    <section class="home-stats" id="home-stats" aria-label="Key numbers"></section>
+
+    <section class="home-section">
+      <h2>What is Q-Day?</h2>
+      <p class="section-lede">Q-Day is the day a quantum computer becomes powerful enough to break the cryptography that protects today's wallets. Nobody knows the exact year, but migrating a blockchain takes years, so preparation has to start now.</p>
+      <div class="cards-3">
+        <article class="info-card">
+          <div class="ic">01</div>
+          <h3>Signatures are the weak point</h3>
+          <p>Almost every chain signs transactions with elliptic curves (ECDSA on secp256k1, or Ed25519). Shor's algorithm on a large quantum computer can turn a public key back into its private key.</p>
+        </article>
+        <article class="info-card">
+          <div class="ic">02</div>
+          <h3>Exposed keys are at risk first</h3>
+          <p>A public key becomes visible when an address spends, is reused, or when the address <em>is</em> the key. Those funds could be taken first. Around a third of all bitcoin already sits behind exposed keys.</p>
+        </article>
+        <article class="info-card">
+          <div class="ic">03</div>
+          <h3>Post-quantum signatures exist</h3>
+          <p>NIST standardised quantum-safe schemes such as ML-DSA (Dilithium), Falcon and SLH-DSA (SPHINCS+). The open question is how fast each chain adopts them and whether users can move in time.</p>
+        </article>
       </div>
-      <div class="table-wrap">
-        <table id="table">
-          <thead>
-            <tr>
-              <th data-sort="name">Chain</th>
-              <th>Signs With</th>
-              <th data-sort="exposure">Key Exposure</th>
-              <th data-sort="rotation">Key Rotation</th>
-              <th data-sort="stage">Post-Quantum Stage <span class="info" title="None → Research → Proposal → Testnet → Mainnet">?</span></th>
-              <th>Post-Quantum Scheme</th>
-              <th data-sort="usable">Usable Today</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <p class="muted small" id="count"></p>
     </section>
 
-    <section id="about" class="card prose">
-      <h2>How to read this table</h2>
-      <dl class="defs">
-        <dt>Signs With</dt><dd>The elliptic curve and signature scheme ordinary accounts use today. Shor's algorithm breaks all of these once a large enough quantum computer exists.</dd>
-        <dt>Key Exposure</dt><dd><b class="dot red">Always</b> the public key is visible from the moment the account exists. <b class="dot amber">After first spend</b> the address is a hash; the key appears once the account signs. <b class="dot amber">Depends on address type</b> varies by output or pool type. <b class="dot green">Post-quantum keys</b> nothing for Shor to break.</dd>
-        <dt>Key Rotation</dt><dd>Whether an account can switch to a new key while keeping its address. If not, funds must move to a new post-quantum address.</dd>
-        <dt>Post-Quantum Stage</dt><dd>How far the chain's own migration has gone: Research → Proposal → Testnet → Mainnet.</dd>
-        <dt>Post-Quantum Scheme</dt><dd>The families (lattice, hash-based) and named algorithms being proposed or used, such as ML-DSA (Dilithium), Falcon, SLH-DSA (SPHINCS+) and XMSS.</dd>
-        <dt>Usable Today</dt><dd>Whether a normal user can hold funds under a post-quantum key on mainnet right now.</dd>
-      </dl>
-      <p class="disclaimer">Rows for Bitcoin, Ethereum, BSC, XRPL and Solana and the Bitcoin snapshot follow <a href="https://defillama.com/quantum-readiness" target="_blank" rel="noopener">DefiLlama's Quantum Readiness page</a>. Other rows are Quantum Door's own assessment. Not financial advice. Edit <code>data/chains.js</code> to correct or add chains.</p>
+    <section class="home-section">
+      <h2>What Quantum Door gives you</h2>
+      <div class="cards-3">
+        <a class="feature-card" href="chains.html">
+          <h3>Chain readiness table</h3>
+          <p>For every network: the curve it signs with, when keys become exposed, whether keys can be rotated, its post-quantum stage and scheme, and whether PQ accounts are usable today.</p>
+          <span class="go">Open Chains →</span>
+        </a>
+        <a class="feature-card" href="scan.html">
+          <h3>Network scan &amp; score</h3>
+          <p>Scan every listed network in one click and get a 0–100 readiness score with a grade from <b>Vulnerable</b> to <b>Ready</b>, plus a breakdown of where the points come from.</p>
+          <span class="go">Run a scan →</span>
+        </a>
+        <a class="feature-card" href="scan.html#mcp">
+          <h3>MCP server for AI agents</h3>
+          <p>Connect Claude or any MCP-compatible agent to Quantum Door and ask for scores, rankings or details about any network, straight from the same data as this site.</p>
+          <span class="go">Connect via MCP →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="home-section split">
+      <div>
+        <h2>How the score works</h2>
+        <p class="section-lede">Each network starts at zero and earns points in four areas. The rules are simple and public, so you can check any score yourself.</p>
+        <div id="score-parts" class="score-parts"></div>
+        <p class="muted grades-line">
+          <span class="pill g-ready">Ready</span> 80+ &nbsp;
+          <span class="pill g-preparing">Preparing</span> 50–79 &nbsp;
+          <span class="pill g-exposed">Exposed</span> 25–49 &nbsp;
+          <span class="pill g-vulnerable">Vulnerable</span> under 25
+        </p>
+      </div>
+      <div class="card top-list">
+        <div class="card-head"><h3>Most prepared networks</h3><a href="scan.html">See all →</a></div>
+        <ol id="top-list"></ol>
+      </div>
+    </section>
+
+    <section class="home-section">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details open><summary>Is my crypto at risk today?</summary><p>No public quantum computer can break elliptic-curve keys yet. The risk is about the future: funds behind exposed public keys, and chains that cannot migrate in time, are the ones that would be hit first.</p></details>
+        <details><summary>What can I do now?</summary><p>Avoid reusing addresses, prefer address types that hash the public key, and follow your chain's post-quantum roadmap. Where a PQ account option is live, it can be worth testing with small amounts.</p></details>
+        <details><summary>Where does the data come from?</summary><p>Bitcoin exposure figures and the rows for Bitcoin, Ethereum, BSC, XRPL and Solana follow DefiLlama's Quantum Readiness page. The other rows are Quantum Door's own assessment. Everything is in open files in the repository, so corrections are easy.</p></details>
+        <details><summary>Is this financial advice?</summary><p>No. Quantum Door is an educational tracker. Always check primary sources such as BIPs, EIPs and official roadmaps.</p></details>
+      </div>
     </section>
   </main>
-
-  <aside id="drawer" class="drawer" aria-hidden="true">
-    <button class="close" id="drawer-close" aria-label="Close">×</button>
-    <div id="drawer-body"></div>
-  </aside>
 
   <footer class="site-footer">Quantum Door · open data · <span id="year"></span></footer>
 
   <script src="data/btc-exposure.js"></script>
   <script src="data/chains.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/score.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

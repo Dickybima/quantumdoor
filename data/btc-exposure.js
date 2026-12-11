@@ -4,7 +4,7 @@
 // history : APPROXIMATE yearly-ish points read off DefiLlama's public chart by eye.
 //           They show the shape of the curve only. Replace them with real UTXO-set
 //           analysis before quoting any individual point.
-window.QD_BTC = {
+(typeof window !== "undefined" ? window : globalThis).QD_BTC = {
   asOf: "2026-12-09",
   source: { name: "DefiLlama Quantum Readiness", url: "https://defillama.com/quantum-readiness" },
   pct: 34,
@@ -24,3 +24,4 @@ window.QD_BTC = {
     ["2026-12", 34]
   ]
 };
+if (typeof module !== "undefined") module.exports = globalThis.QD_BTC || window.QD_BTC;

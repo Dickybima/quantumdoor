@@ -17,16 +17,10 @@
     "Experimental only": { cls: "amber", rank: 1 },
     No: { cls: "red", rank: 0 },
   };
-  const LOGOS = new Set(["bitcoin", "ethereum", "solana", "algorand", "qrl", "starknet", "cardano", "sui", "aptos", "near", "polkadot", "cosmos", "xrpl", "bnb", "tron", "avalanche", "hedera", "litecoin", "dogecoin", "monero", "zcash"]);
 
   // ---------- Helpers ----------
   const $ = (sel) => document.querySelector(sel);
-  const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
-  const hue = (str) => [...str].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 360, 0);
-  const initials = (c) => `<span class="avatar" style="background:hsl(${hue(c.id)} 55% 40%)">${esc(c.ticker.slice(0, 3))}</span>`;
-  const avatar = (c) => LOGOS.has(c.id)
-    ? `<img class="avatar" src="assets/logos/${c.id}.png" alt="" loading="lazy" onerror="this.outerHTML=this.dataset.fallback" data-fallback="${esc(initials(c))}">`
-    : initials(c);
+  const { esc, avatar } = window.QD;
   function usd(n) {
     if (n >= 1e12) return "$" + (n / 1e12).toFixed(3) + "t";
     if (n >= 1e9) return "$" + (n / 1e9).toFixed(3) + "b";
@@ -217,7 +211,6 @@
     [["Month", "Approx. share of supply (%)"], ...BTC.historyApprox]));
   let resizeTimer;
   window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(renderChart, 120); });
-  $("#year").textContent = new Date().getFullYear();
 
   renderExposure();
   renderChart();
