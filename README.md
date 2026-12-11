@@ -4,6 +4,13 @@ Live: https://www.qeyhole.xyz (`qeyhole.xyz` dan `quantumdoor.vercel.app` dialih
 
 Dasbor kesiapan blockchain menghadapi komputer kuantum: kurva apa yang dipakai tiap chain untuk tanda tangan, public key mana yang sudah terekspos, dan sejauh mana tiap chain bermigrasi ke tanda tangan post-quantum.
 
+## Token resmi: $QEY
+
+- Jaringan: Robinhood Chain
+- Contract address: `0x107c8e558182b0723d6a112e5054924abb9deafd`
+- Chart: https://dexscreener.com/robinhood/0x51812da8c0132b1541f650c09e7e91a338eab170273f6f2cb6140395abbd65fb
+- Konfigurasi di `js/common.js` (`QD.QEY`): dipakai untuk chip `$QEY` di header, kartu token di Home (`#qey`), footer, dan badge "Official Qeyhole token" di hasil scan.
+
 ## Halaman
 
 - **Home** (`index.html`): penjelasan project, apa itu Q-Day, cara kerja skor, dan jaringan paling siap.
