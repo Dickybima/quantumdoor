@@ -36,7 +36,7 @@
       <code title="${QEY.address}">${short(QEY.address)}</code><button class="btn tiny" type="button" data-copy-qey>Copy CA</button>
       <a href="${QEY.dexscreener}" target="_blank" rel="noopener">Chart ↗</a></div>`);
     const cta = document.querySelector(".header-cta");
-    if (cta) cta.insertAdjacentHTML("afterbegin", `<a class="qey-chip" href="index.html#qey" title="Official token: $${QEY.symbol}">$${QEY.symbol}</a>`);
+    if (cta) cta.insertAdjacentHTML("afterbegin", `<a class="qey-chip" href="/#qey" title="Official token: $${QEY.symbol}">$${QEY.symbol}</a>`);
     document.addEventListener("click", (e) => { const b = e.target.closest("[data-copy-qey]"); if (b) copy(b, QEY.address); });
   });
 })();
