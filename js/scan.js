@@ -29,7 +29,7 @@
       </div>
       <span class="pill g-${c.grade.toLowerCase()}">${c.grade}</span>
       <div class="sc-parts">
-        ${S.PARTS.map((p) => `<div><span>${p.label}</span><span class="bar"><span style="width:${(c.parts[p.key] / p.max) * 100}%;background:${color}"></span></span><b>${c.parts[p.key]}/${p.max}</b></div>`).join("")}
+        ${S.PARTS.map((p) => `<div><span>${p.label}</span><span class="bar"><span style="width:${(c.parts[p.key] / p.max) * 100}%;background:var(--muted)"></span></span><b>${c.parts[p.key]}/${p.max}</b></div>`).join("")}
       </div>
       <div class="sc-facts">
         <span class="badge st-${c.stage.toLowerCase()}">${c.stage}</span>

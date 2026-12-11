@@ -3,8 +3,7 @@
   "use strict";
   const LOGOS = new Set(["bitcoin", "ethereum", "solana", "algorand", "qrl", "starknet", "cardano", "sui", "aptos", "near", "polkadot", "cosmos", "xrpl", "bnb", "tron", "avalanche", "hedera", "litecoin", "dogecoin", "monero", "zcash"]);
   const esc = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
-  const hue = (str) => [...str].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 360, 0);
-  const initials = (c) => `<span class="avatar" style="background:hsl(${hue(c.id)} 55% 40%)">${esc(c.ticker.slice(0, 3))}</span>`;
+  const initials = (c) => `<span class="avatar" style="background:#3f3f46">${esc(c.ticker.slice(0, 3))}</span>`;
   const avatar = (c) => LOGOS.has(c.id)
     ? `<img class="avatar" src="assets/logos/${c.id}.png" alt="" loading="lazy" onerror="this.outerHTML=this.dataset.fallback" data-fallback="${esc(initials(c))}">`
     : initials(c);

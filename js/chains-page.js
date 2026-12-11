@@ -82,7 +82,7 @@
     el.innerHTML = `
       <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
         <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#3b82f6" stop-opacity=".45"/><stop offset="1" stop-color="#3b82f6" stop-opacity=".03"/>
+          <stop offset="0" stop-color="#a1a1aa" stop-opacity=".25"/><stop offset="1" stop-color="#a1a1aa" stop-opacity=".02"/>
         </linearGradient></defs>
         <g class="grid">${yTicks.map((v) => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/>`).join("")}</g>
         <g class="axis">
