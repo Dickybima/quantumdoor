@@ -9,21 +9,7 @@
     : initials(c);
   const GRADE_COLOR = { Ready: "var(--green)", Preparing: "var(--amber)", Exposed: "var(--orange)", Vulnerable: "var(--red)" };
 
-  // Official Qeyhole token.
-  const QEY = {
-    symbol: "QEYH", name: "Qeyhole", network: "robinhood", networkName: "Robinhood Chain",
-    address: "0x65963ab161d404836d031eca6587ca83d55e15de",
-    dexscreener: "https://dexscreener.com/robinhood/0x35328f103d70a2c18929d5820e39147987c3adeef8379f6c921c6f0e8b94e27e",
-  };
-  QEY.scanUrl = `scan.html?ca=${QEY.address}&network=${QEY.network}`;
-  const short = (a) => `${a.slice(0, 6)}…${a.slice(-4)}`;
-  const copy = async (btn, text) => {
-    const old = btn.textContent;
-    try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; } catch { btn.textContent = "Failed"; }
-    setTimeout(() => (btn.textContent = old), 1400);
-  };
-
-  window.QD = { esc, avatar, GRADE_COLOR, QEY, short, copy };
+  window.QD = { esc, avatar, GRADE_COLOR };
 
   // Highlight the current page in the nav and fill the footer year.
   document.addEventListener("DOMContentLoaded", () => {
@@ -31,12 +17,5 @@
     document.querySelectorAll("nav a[data-page]").forEach((a) => a.classList.toggle("active", a.dataset.page === page));
     const y = document.getElementById("year");
     if (y) y.textContent = new Date().getFullYear();
-    const foot = document.querySelector(".site-footer");
-    if (foot) foot.insertAdjacentHTML("afterbegin", `<div class="foot-token">Official token <b>$${QEY.symbol}</b> on ${QEY.networkName}
-      <code title="${QEY.address}">${short(QEY.address)}</code><button class="btn tiny" type="button" data-copy-qey>Copy CA</button>
-      <a href="${QEY.dexscreener}" target="_blank" rel="noopener">Chart ↗</a></div>`);
-    const cta = document.querySelector(".header-cta");
-    if (cta) cta.insertAdjacentHTML("afterbegin", `<a class="qey-chip" href="/#qey" title="Official token: $${QEY.symbol}">$${QEY.symbol}</a>`);
-    document.addEventListener("click", (e) => { const b = e.target.closest("[data-copy-qey]"); if (b) copy(b, QEY.address); });
   });
 })();
