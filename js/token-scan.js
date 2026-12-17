@@ -48,7 +48,7 @@
         <div class="tk-id">
           ${img ? `<img class="tk-logo" src="${esc(img)}" alt="" onerror="this.outerHTML=this.dataset.fallback" data-fallback="${esc(`<span class="tk-logo ph">${esc(sym.slice(0, 3))}</span>`)}">` : `<span class="tk-logo ph">${esc(sym.slice(0, 3))}</span>`}
           <div>
-            <div class="tk-name">${esc(t.name || "Unknown token")} <span class="muted">${esc(sym)}</span></div>
+            <div class="tk-name">${esc(t.name || "Unknown token")} <span class="muted">${esc(sym)}</span>${window.QD && QD.QEY && String(t.address).toLowerCase() === QD.QEY.address ? ' <span class="official-badge">Official Qeyhole token</span>' : ""}</div>
             <div class="tk-meta"><span class="net-badge">${esc(d.network.name)}</span>
               <code class="addr" title="${esc(t.address)}">${esc(short(t.address))}</code>
               <button class="btn tiny" type="button" data-copy-addr="${esc(t.address)}">Copy</button></div>
